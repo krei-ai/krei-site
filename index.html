@@ -24,10 +24,11 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/dm-sans-var.woff2) format('woff2')}</style>
 <style>
-/* ===== krei.lt home MVP (Figma 5fGJDhciIaHwCiVnjyhz4Y, 2026-11-24) ===== */
+/* ===== krei.lt home (Figma 5fGJDhciIaHwCiVnjyhz4Y, 391:5 / 810:5, 2026-12-01). Šriftas keičiamas vienoje vietoje: --ff ===== */
+:root{--ff:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:0}
-body{margin:0;background:#141210;color:#fff;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:400;line-height:1.3;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+body{margin:0;background:#141210;color:#fff;font-family:var(--ff);font-weight:400;line-height:1.3;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 img,svg,video{display:block;max-width:100%}
 img{height:auto}
 a{color:inherit;text-decoration:none}
@@ -65,7 +66,8 @@ ul,ol{list-style:none}
 .logo span{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:normal;font-variation-settings:"SOFT" 0,"WONK" 1}
 .nav-tel{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;line-height:1.3;color:rgba(255,255,255,.85);min-height:44px;min-width:182px}
 .faces{position:relative;display:block;width:64px;height:28px;flex:none}
-.faces i{position:absolute;top:0;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#201e1b;box-shadow:0 0 0 2px #201e1b}
+.faces i{position:absolute;top:0;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#201e1b}
+.faces i:nth-child(1),.faces i:nth-child(2){-webkit-mask:radial-gradient(circle 16px at 32px 14px,transparent 15.5px,#000 16px);mask:radial-gradient(circle 16px at 32px 14px,transparent 15.5px,#000 16px)}
 .faces img{position:absolute;max-width:none;object-fit:cover}
 .nav-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:44px}
 .nav-call{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -81,22 +83,47 @@ ul,ol{list-style:none}
   .nav-call{display:flex}
 }
 
+/* ----- bendra: antraštės, stiklo rėmas, švytėjimai, žvaigždės (Figma 391:5 / 810:5, 2026-12-01) ----- */
+.work h2,.cmp h2,.rev h2,.team-h,.pok h2,.duk h2{text-align:center;font-weight:500;font-size:clamp(34px,3.47223vw,50px);line-height:1.04;letter-spacing:-.036em;color:#fff}
+@media(max-width:767px){.work h2,.cmp h2,.rev h2,.team-h,.pok h2,.duk h2{font-size:min(30px,7.6923vw)}}
+@media(max-width:374px){.work h2{font-size:7.35vw}}
+@media(max-width:339px){.work h2{font-size:6.9vw}.nav-btn{min-width:0;padding-inline:12px;font-size:13.5px}}
+@media(min-width:600px) and (max-width:767px){.work h2,.cmp h2,.rev h2,.team-h,.pok h2,.duk h2{font-size:36px}}
+.gl{position:relative;padding:var(--gp,7px);border-radius:var(--gr,35px);background:linear-gradient(135deg,rgba(165,146,141,.17),rgba(165,146,141,.25))}
+.gl::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(84px 84px at 0 0,rgba(255,255,255,.3),rgba(255,255,255,0)),radial-gradient(84px 84px at 100% 100%,rgba(255,255,255,.3),rgba(255,255,255,0)),linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.19));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gi{position:relative;border-radius:var(--ir,28px);overflow:hidden;background:linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
+.gi::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 50%,rgba(255,178,138,.16));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gi::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(255,232,218,0),rgba(255,232,218,.55),rgba(255,232,218,0)) var(--lx1,30px) 0/var(--lw1,320px) 1px no-repeat,linear-gradient(90deg,rgba(255,160,118,0),rgba(255,160,118,.6),rgba(255,160,118,0)) var(--lx2,220px) 100%/var(--lw2,380px) 1px no-repeat}
+.gw{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.gw-m{display:none}
+.st,.st::after{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%}
+.st{left:50%;margin-left:-720px}
+.gw-m .st{margin-left:-195px}
+.st::after{content:"";width:2px;height:2px}
+@media(max-width:767px){.gw{display:none}.gw.gw-m{display:block}}
+.tk{position:relative;display:block;flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#4edaa3,#1a593d);box-shadow:0 0 0 .87px #154a35 inset,0 2.6px 1px -.6px rgba(167,255,220,.85) inset,0 3.47px 26px rgba(67,190,141,.2)}
+.tk::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.6 13.4L11.2 17L18.6 9.5'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+
 /* ----- 01 Hero ----- */
-.hero{background:#141210;padding:168px 0 28px;text-align:center}
-.hero .wrap{display:flex;flex-direction:column;align-items:center}
-.bubble{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid rgba(252,225,204,.35);border-radius:999px;background:rgba(242,164,122,.06);font-weight:500;font-size:12px;line-height:1;letter-spacing:.08em}
+.hero{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:168px 0 28px;text-align:center}
+.hero-bg{position:absolute;left:0;right:0;top:0;height:814px;overflow:hidden;pointer-events:none}
+.hero-bg img{position:absolute;left:50%;top:0;width:max(1440px,100%);height:auto;max-width:none;transform:translateX(-50%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,0) 534px,rgba(20,18,16,.3) 620px,rgba(20,18,16,.78) 735px,#141210 806px)}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.bubble{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 17px;border-radius:999px;background:rgba(242,164,122,.06);font-weight:500;font-size:12px;line-height:1;letter-spacing:.08em}
+.bubble::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(90deg,rgba(252,225,204,.35),rgba(242,164,122,.45) 50%,rgba(229,98,63,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .bubble span{background:linear-gradient(90deg,#f8dcc6,#ee9a70);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.hero h1{margin-top:26px;font-weight:400;font-size:clamp(38px,5.2778vw,76px);line-height:1.03;letter-spacing:-.04em;color:#fff}
-.hero-sub{margin-top:24px;max-width:752px;font-size:20px;line-height:1.5;letter-spacing:-.012em;color:rgba(255,255,255,.64)}
-.hero-sub strong{font-weight:500;color:#fff}
+.hero h1{margin-top:26px;font-weight:500;font-size:clamp(52px,5.2778vw,76px);line-height:1;letter-spacing:-.04em;color:#fff}
+.hero-sub{margin-top:24px;max-width:640px;font-size:20px;line-height:1.3;letter-spacing:-.012em;color:rgba(255,255,255,.64)}
 .hero .cta{margin-top:36px}
 .trust{margin-top:36px;display:flex;align-items:center;justify-content:center;gap:20px}
 .trust-i{display:flex;align-items:center;gap:10px}
-.trust-i>img{width:30px;height:28.33px;flex:none;object-fit:cover}
-.trust-t{display:flex;flex-direction:column;align-items:center;gap:5px}
-.trust-t b{font-weight:700;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
-.trust-t span{display:flex;align-items:center;gap:5px;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
+.trust-i>img{width:35px;height:34.2px;flex:none;border-radius:35%;box-shadow:0 4px 30px var(--gc)}
+.trust-t{display:flex;flex-direction:column;align-items:center}
+.trust-t b{font-weight:500;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
+.trust-t span{display:flex;align-items:center;gap:5px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
 .trust-t svg{width:6px;height:12px;flex:none}
+@media(min-width:768px) and (max-width:899px){.trust{gap:14px}.trust-t b,.trust-t span{font-size:13px;letter-spacing:0}}
 /* „Dirbome su“: desktop tinklelis 5x2 (Figma 974:5, 1000 px, mažesniuose ekranuose mažėja proporcingai), mobile dvi juostos slenka priešingomis kryptimis (987:5) */
 .logos{margin-top:44px;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .logos-h{font-weight:500;font-size:12px;line-height:normal;letter-spacing:.08em;color:rgba(255,255,255,.45)}
@@ -113,11 +140,19 @@ ul,ol{list-style:none}
 @keyframes lgB{from{transform:translateX(-1145.2px)}to{transform:translateX(-526.6px)}}
 @media(max-width:767px){
   .hero{padding:104px 0 28px}
-  .hero h1{margin-top:14px;font-size:clamp(32px,9.7436vw,56px);line-height:1.06;letter-spacing:-.03em}
-  .hero-sub{margin-top:13px;font-size:17px;line-height:26px;letter-spacing:-.012em;max-width:560px}
-  .hero-sub strong{font-weight:400}
+  .hero-bg{height:776px}
+  .hero-bg img{width:100%;height:776px;object-fit:cover}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(20,18,16,0) 400px,#141210 641px)}
+  .bubble{min-height:24px;padding:0 12.5px;font-size:9px}
+  .bubble::before{padding:.8px}
+  .hero h1{margin-top:14px;font-size:clamp(31px,9.7436vw,56px);letter-spacing:-.03em}
+  .hero-sub{margin-top:13px;font-size:17px;max-width:480px;text-wrap:balance}
   .hero .cta{margin-top:20px;width:100%;max-width:560px}
-  .trust{margin-top:20px;flex-wrap:wrap;gap:14px 18px;width:100%}
+  .trust{margin-top:20px;flex-direction:column;align-items:flex-start;gap:13px;width:max-content;max-width:100%}
+  .trust-i{gap:12px}
+  .trust-i>img{width:40px;height:39.1px}
+  .trust-t{align-items:flex-start}
+  .trust-i:nth-child(2){order:-1}
   .logos{margin-top:32px;gap:14px;width:auto;max-width:none;align-self:stretch;margin-inline:calc(-1*var(--pad))}
   .logos-h{font-size:11px}
   .lg-grid{display:none}
@@ -129,59 +164,90 @@ ul,ol{list-style:none}
 }
 @media(prefers-reduced-motion:reduce){.lg-row{animation:none!important}}
 
-/* ----- carousels (02, 03a): desktop = native scroll-snap, mobile = Embla loop ----- */
+/* ----- karuselė (03a): desktop = native scroll-snap, mobile = Embla loop ----- */
 :root{--pad:20px}
 @media(min-width:768px){:root{--pad:clamp(32px,8.3334vw,120px)}}
-.arrows{display:flex;gap:10px;align-items:flex-start}
-.arr{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background-color .2s ease,border-color .2s ease,opacity .2s ease}
-.arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.arr:hover:not(:disabled){background:rgba(255,255,255,.14)}
-.arr:disabled{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.06);color:rgba(255,255,255,.35);cursor:default}
+.arrows{display:flex;gap:11px;align-items:flex-start}
+.arr{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border:.74px solid #393532;border-radius:50%;background:linear-gradient(180deg,#3a3632,#2a2622 48%,#26221f);box-shadow:-1.48px 2.22px 11.82px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07);color:#fff;transition:transform .15s ease}
+.arr::before{content:"";position:absolute;inset:-.74px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:linear-gradient(180deg,#f9d2b6,#e7986f);box-shadow:0 8px 24px rgba(217,119,87,.38);opacity:0;transition:opacity .2s ease}
+.arr svg{position:relative;width:7px;height:13px;fill:none;stroke:currentColor;stroke-width:2.22;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:color .2s ease}
+.arr:disabled{background:#1f1c1a;border-color:#222;box-shadow:none;cursor:default}
+.arr:disabled svg{opacity:.9}
+.arr:active:not(:disabled){transform:scale(.92)}
+@media(hover:hover){.arr:hover:not(:disabled){color:#141210}.arr:hover:not(:disabled)::before{opacity:1}}
 .car-vp{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .car-vp::-webkit-scrollbar{display:none}
 .car-vp:focus-visible{outline-offset:-2px}
-.car-track{display:flex;padding-inline:var(--pad)}
-.car-slide{flex:0 0 auto;scroll-snap-align:start;scroll-margin-left:var(--pad)}
+.car-track{display:flex;width:max-content;padding-inline:var(--cp)}
+.car-slide{flex:0 0 auto;scroll-snap-align:start;scroll-margin-left:var(--cp)}
+.work{--cp:max(var(--pad),calc((100vw - 1200px)/2))}
 .car-vp.is-embla{overflow:hidden;scroll-snap-type:none;touch-action:pan-y pinch-zoom}
-.car-vp.is-embla .car-track{padding-inline:0;margin-left:0}
+.car-vp.is-embla .car-track{width:auto;padding-inline:0;margin-left:0}
+.car-head{padding:0 var(--pad)}
+@media(max-width:767px){.car-head{padding:0 20px}}
 
-/* ----- 02 Atsiliepimai ----- */
-.rev{background:#141210;padding:126px 0 21px}
-.car-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 calc(var(--pad) + 11px) 0 var(--pad)}
-.rev h2,.cmp h2,.work h2{font-weight:400;font-size:clamp(30px,3.47223vw,50px);line-height:1.04;letter-spacing:-.036em;color:#fff}
-.car-head .arrows{flex:none}
-.rev .car-vp{margin-top:56px}
-.rev .car-track{gap:20px}
-.rev-card{width:calc((100vw - 2*var(--pad) - 40px)/3);max-width:387px;display:flex;flex-direction:column}
-@media(min-width:1440px){.rev-card{width:387px}}
-.vid{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#201e1b;cursor:pointer}
-.vid>img,.vid>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
-.vid-play{position:relative;display:block;width:64px;height:64px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s ease,background-color .2s ease}
-.vid-play svg{position:absolute;left:25px;top:21.5px;width:16px;height:19px;fill:#fff;stroke:#fff;stroke-width:2;stroke-linejoin:round;overflow:visible}
-.vid:hover .vid-play{transform:scale(1.06);background:rgba(255,255,255,.26)}
+/* ----- 02 Atsiliepimai (Figma 568:5 / 810:102): desktop 2 eilės po 3 korteles ir pusiau matomi žmonės šonuose, mobile sąrašas su „Žiūrėti daugiau“ ----- */
+.rev{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:126px 0 150px}
+.rev h2{position:relative;padding-inline:20px}
+.rg{--cw:min(340px,max(276px,23.6vw));position:relative;margin-top:56px;display:flex;flex-direction:column;gap:15px}
+.rg-a,.rg-b-in{display:flex;justify-content:center;gap:15px}
+.rev-card{--gp:5px;--gr:24px;flex:none;width:var(--cw)}
+.vid{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:19px;overflow:hidden;background:#201e1b;cursor:pointer;text-align:left;isolation:isolate}
+.vid>img,.vid>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:19px}
+.vid-sh{position:absolute;left:0;right:0;bottom:0;height:51.6%;background:linear-gradient(180deg,rgba(8,9,12,0),rgba(8,9,12,.5) 55%,rgba(8,9,12,.82));pointer-events:none}
+.vid-t{position:absolute;left:19px;right:12px;bottom:17px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.vid-t b{font-weight:500;font-size:20px;line-height:26.67px;letter-spacing:-.27px;color:#fff;white-space:nowrap}
+.vid-t i{font-style:normal;font-size:15.5px;line-height:20.15px;letter-spacing:-.004em;color:rgba(255,255,255,.72);white-space:nowrap}
+.vid-play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .2s ease,background-color .2s ease;pointer-events:none}
+.vid-play svg{position:absolute;left:21px;top:18px;width:12px;height:15px;fill:#fff;stroke:#fff;stroke-width:2;stroke-linejoin:round;overflow:visible}
+@media(hover:hover){button.vid:hover .vid-play{transform:scale(1.056);background:rgba(255,255,255,.3)}}
 .vid.is-playing{cursor:default;background:#000}
 .vid.is-playing>video{background:#000;object-fit:contain}
-.rev-card h3{margin-top:18px;font-weight:400;font-size:20px;line-height:1.3;letter-spacing:-.015em;color:#fff}
-.rev-card p{margin-top:2px;font-size:15.5px;line-height:1.3;letter-spacing:-.004em;color:rgba(255,255,255,.5)}
-.rev-arrows-m{display:none}
+.vid.is-playing .vid-sh,.vid.is-playing .vid-play,.vid.is-playing .vid-t{transition:opacity .4s ease}
+.vid.is-on .vid-sh,.vid.is-on .vid-play,.vid.is-on .vid-t{opacity:0}
+.rev-peek{pointer-events:none}
+.rev-peek .vid{cursor:default}
+.rev-peek.pk-l{-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88));mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88))}
+.rev-peek.pk-r{-webkit-mask-image:linear-gradient(270deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88));mask-image:linear-gradient(270deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88))}
+.rg-pill,.rg-sh{display:none}
+@media(min-width:768px) and (max-width:1023px){
+  .rg{--cw:min(340px,calc((100vw - 79px)/2));display:grid;grid-template-columns:repeat(2,var(--cw));justify-content:center}
+  .rg-a,.rg-b,.rg-b-in{display:contents}
+  .rev-peek{display:none}
+}
 @media(max-width:767px){
-  .rev{padding:64px 0 16px}
-  .car-head{justify-content:center;padding:0 20px;text-align:center}
-  .rev h2,.cmp h2,.work h2{font-size:clamp(28px,7.692vw,40px);letter-spacing:-.036em}
-  .rev h2{max-width:261px;font-size:30px}
-  .car-head .arrows{display:none}
-  .rev .car-vp{margin-top:24px}
-  .rev .car-track{gap:0;padding-inline:0}
-  .rev-card{width:min(calc(100vw - 80px),400px);max-width:none;margin-right:12px}
-  .rev-card h3{margin-top:10px;font-size:17px;letter-spacing:-.015em}
-  .rev-card p{font-size:15px;letter-spacing:-.004em}
-  .rev-arrows-m{display:flex;justify-content:center;padding-top:24px}
+  .rev{padding:64px 0 0}
+  .rg{--cw:min(calc(100vw - 40px),420px);margin-top:24px;gap:0;padding-bottom:16px;transition:padding-bottom .8s cubic-bezier(.4,0,.2,1)}
+  .rg-a,.rg-b-in{flex-direction:column;align-items:center}
+  .rg-a{position:relative;z-index:1}
+  .rev-peek{display:none}
+  .vid-t{bottom:18px}
+  .rg-b{display:grid;grid-template-rows:0fr;overflow:hidden;visibility:hidden;transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1),visibility 0s linear .8s}
+  .rg-b-in{min-height:0;justify-content:flex-end}
+  .rg-b-in::before{content:"";flex:none;width:1px;height:0}
+  .rg.is-open{padding-bottom:0}
+  .rg.is-open .rg-b{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1),visibility 0s}
+  .rg-sh{display:block;position:absolute;z-index:2;left:0;right:0;bottom:0;height:450px;background:linear-gradient(180deg,rgba(20,18,16,0) 11.8%,#141210 85.3%);pointer-events:none;transition:opacity .5s ease}
+  .rg-pill{display:block;position:absolute;z-index:3;left:50%;bottom:18px;width:272px;height:110px;margin-left:-136px;text-align:center;transition:opacity .45s ease,transform .8s cubic-bezier(.4,0,.2,1),visibility 0s linear .8s}
+  .rg-pill>svg{position:absolute;left:-24px;top:-18px;width:320px;height:164px;max-width:none;overflow:visible;pointer-events:none}
+  .rg-f{position:absolute;top:5px;width:36px;height:36px;border-radius:50%;object-fit:cover}
+  .rg-f:nth-of-type(1){left:90px}.rg-f:nth-of-type(2){left:118.5px}.rg-f:nth-of-type(3){left:146.5px}
+  .rg-f:nth-of-type(1),.rg-f:nth-of-type(2){-webkit-mask:radial-gradient(circle 21px at 46px 18px,transparent 20.5px,#000 21px);mask:radial-gradient(circle 21px at 46px 18px,transparent 20.5px,#000 21px)}
+  .rg-p1{position:absolute;left:0;right:0;top:44px;font-weight:500;font-size:15px;line-height:20px;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+  .rg-p0{position:absolute;left:24px;right:24px;top:73px;height:1px;background:rgba(255,255,255,.12)}
+  .rg-p2{position:absolute;left:0;right:0;top:81.5px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:500;font-size:14px;line-height:21px;letter-spacing:.2px;color:#fff;white-space:nowrap}
+  .rg-p2 i{position:relative;width:21px;height:21px;border-radius:50%;background:#fff}
+  .rg-p2 i::before,.rg-p2 i::after{content:"";position:absolute;left:5px;top:9.5px;width:11px;height:2px;border-radius:1px;background:#2b2723}
+  .rg-p2 i::after{transform:rotate(90deg)}
+  .rg-pill:active .rg-p2 i{transform:scale(.94)}
+  .rg.is-open .rg-sh{opacity:0}
+  .rg.is-open .rg-pill{opacity:0;visibility:hidden;transform:translateY(60px);pointer-events:none}
 }
 
 /* ----- 03 Palyginimas ----- */
 .cmp{background:#141210;padding:104px 0 22px}
 .cmp .wrap{padding-inline:var(--pad)}
-.cmp h2{text-align:center;font-size:clamp(30px,3.8889vw,56px)}
+@media(min-width:768px){.cmp h2{font-size:clamp(34px,3.8889vw,56px)}}
 .cmp-scroll{position:relative;margin-top:64px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
 .cmp-scroll::-webkit-scrollbar{display:none}
 .cmp-in{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
@@ -221,6 +287,7 @@ ul,ol{list-style:none}
   .cmp-table col.c-k{width:150px}
   .cmp-table col.c-o{width:118px}
   .cmp-lab{white-space:normal}
+  .cmp-lab span{text-wrap:balance}
   .cmp-lab b{font-size:16px}
   .cmp-lab span{font-size:13px;line-height:1.35}
   .cmp-logo{flex-direction:column;gap:6px;font-size:13px}
@@ -229,7 +296,7 @@ ul,ol{list-style:none}
 @media(max-width:899px){
   .cmp{padding:64px 0 16px}
   .cmp .wrap{padding-inline:0}
-  .cmp h2{padding-inline:20px;font-size:30px}
+  .cmp h2{padding-inline:20px}
   .cmp-scroll{margin-top:28px;container-type:inline-size}
   .cmp-in{width:auto;max-width:none;padding-inline:0}
   .cmp-table{--x:0px;--o:70px;width:calc(250px + 2*var(--o) + 2*var(--x));--stick:20px}
@@ -251,6 +318,7 @@ ul,ol{list-style:none}
   .cmp-brand span{font-size:23.529px}
   .cmp-logo{flex-direction:column;gap:6px;font-size:12px;letter-spacing:-.012em}
   .cmp-lab{white-space:normal}
+  .cmp-lab span{text-wrap:balance}
   .cmp-lab b{font-size:14px;line-height:18px;max-width:var(--bw,none)}
   .cmp-lab span{font-size:12px;line-height:16px;letter-spacing:-.004em;max-width:var(--sw,none)}
   .cmp-table tfoot td{height:62px}
@@ -261,22 +329,25 @@ ul,ol{list-style:none}
   .cta.cta--sm svg{display:none}
 }
 
-/* ----- 03a Darbai ----- */
-.work{background:#141210;padding:106px 0 38px}
-.work .car-vp{margin-top:56px}
-.work .car-track{gap:20px}
-.work-card{position:relative;width:calc((100vw - 2*var(--pad) - 40px)/3);max-width:387px;aspect-ratio:387/560;container-type:inline-size}
-@media(min-width:1440px){.work-card{width:387px}}
-.wc{--u:.8px;position:absolute;inset:0;overflow:hidden;background:#1f1c19;border:1px solid rgba(255,255,255,.08);border-radius:calc(28*var(--u))}
-@supports (width:1cqw){.wc{--u:calc(100cqw/387)}}
+/* ----- 03a Darbai (Figma 754:5 / 810:340) ----- */
+.work{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:106px 0 38px}
+.work-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 22%,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(180deg,transparent 2%,#000 22%,#000 calc(100% - 220px),transparent)}
+.work-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,29,25,.8) 1px,transparent 1px) calc(50vw - 672px) 0/95px 100%,linear-gradient(180deg,rgba(33,29,25,.8) 1px,transparent 1px) 0 27px/100% 87px}
+.work-bg::after{content:"";position:absolute;left:50%;top:0;width:3600px;height:100%;margin-left:-1800px;background:radial-gradient(1680px 555px at 2128px 503px,rgba(232,169,134,.168),rgba(232,169,134,.1589) 11%,rgba(232,169,134,.1345) 22%,rgba(232,169,134,.1018) 33%,rgba(232,169,134,.0685) 44%,rgba(232,169,134,.0407) 56%,rgba(232,169,134,.0207) 67%,rgba(232,169,134,.0086) 78%,rgba(232,169,134,.0024) 89%,rgba(232,169,134,0))}
+.work h2,.work .car-vp,.work-ctl{position:relative}
+.work .car-vp{margin-top:49px}
+.work .car-track{gap:18px}
+.work-card{--gp:0px;--gr:8.2294cqw;--u:calc(clamp(320px,27.8473vw,401px)/401);width:clamp(320px,27.8473vw,401px);aspect-ratio:401/574;border-radius:calc(33*var(--u));container-type:inline-size}
+.wc{position:absolute;left:calc(7*var(--u));top:calc(7*var(--u));width:calc(387*var(--u));height:calc(560*var(--u));overflow:hidden;background:#1f1c19;border:1px solid rgba(255,255,255,.08);border-radius:calc(28*var(--u))}
 .wc-txt{position:absolute;left:calc(27*var(--u));top:calc(27*var(--u));width:calc(331*var(--u))}
-.wc-ico{display:flex;align-items:center;justify-content:center;width:calc(36*var(--u));height:calc(36*var(--u));border:1px solid rgba(255,255,255,.08);border-radius:calc(10*var(--u));background:rgba(255,255,255,.06)}
+.wc-ico{display:flex;align-items:center;justify-content:center;width:calc(36*var(--u));height:calc(36*var(--u));border:1px solid rgba(255,255,255,.08);border-radius:calc(10*var(--u));background:#252322;box-shadow:0 0 9px rgba(0,0,0,.25)}
 .wc-ico svg{width:calc(18*var(--u));height:calc(18*var(--u))}
 .wc h3{margin-top:calc(20*var(--u));font-weight:500;font-size:calc(22*var(--u));line-height:calc(28*var(--u));letter-spacing:-.015em;color:rgba(255,255,255,.94)}
 .wc-txt p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:calc(22*var(--u));letter-spacing:-.004em;color:rgba(255,255,255,.56)}
 .wc-img{position:absolute;left:calc(19*var(--u));top:calc(187*var(--u));width:calc(347*var(--u));height:auto;max-width:none}
 /* „vaizdas“ su animacija (Figma Motion): bazė + sluoksniai iš vieno spraito; 0 s = statinis dizainas */
-.wa{height:calc(372*var(--u));overflow:hidden;contain:layout paint}
+.wa{height:calc(372*var(--u));overflow:hidden;contain:layout paint;border-radius:calc(20*var(--u)) calc(20*var(--u)) 0 0;box-shadow:0 4px 36px rgba(0,0,0,.25)}
+.wa::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(-156.4deg,rgba(190,100,20,0) 24%,rgba(190,100,20,.06) 80%);pointer-events:none}
 .wa img{position:absolute;max-width:none;height:auto}
 .wa-b{left:0;top:0;width:100%}
 .ly,.lc,.br{position:absolute;display:block}
@@ -286,176 +357,240 @@ ul,ol{list-style:none}
 .wc-res b{display:flex;align-items:center;gap:calc(10*var(--u));font-weight:300;font-size:calc(24*var(--u));line-height:calc(29*var(--u));letter-spacing:-.02em;color:rgba(255,255,255,.96)}
 .wc-res b::before{content:"";flex:none;width:calc(7*var(--u));height:calc(7*var(--u));border-radius:50%;background:#d97757}
 .wc-res span{font-size:calc(14*var(--u));line-height:normal;letter-spacing:-.003em;color:rgba(255,255,255,.62)}
-.work-arrows-m{display:none}
+.work-ctl{display:flex;align-items:center;gap:32px;margin-top:32px;padding-inline:var(--cp)}
+.work-line{flex:1 1 0;min-width:0;height:3px;border-radius:1.5px;background:rgba(255,255,255,.1);overflow:hidden}
+.work-line i{display:block;width:12.5%;height:3px;border-radius:1.5px;background:#d97757}
 @media(max-width:767px){
   .work{padding:56px 0 16px}
-  .work h2{max-width:350px;font-size:30px}
+  .work-bg{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 22%,#000 calc(100% - 176px),transparent);mask-image:linear-gradient(180deg,transparent 2%,#000 22%,#000 calc(100% - 176px),transparent)}
+  .work-bg::before{background:linear-gradient(90deg,rgba(33,29,25,.8) 1px,transparent 1px) calc(50vw - 157px) 0/76px 100%,linear-gradient(180deg,rgba(33,29,25,.8) 1px,transparent 1px) 0 21px/100% 69.5px}
+  .work-bg::after{width:2800px;margin-left:-1400px;background:radial-gradient(1350px 450px at 1400px 378px,rgba(232,169,134,.168),rgba(232,169,134,.1589) 11%,rgba(232,169,134,.1345) 22%,rgba(232,169,134,.1018) 33%,rgba(232,169,134,.0685) 44%,rgba(232,169,134,.0407) 56%,rgba(232,169,134,.0207) 67%,rgba(232,169,134,.0086) 78%,rgba(232,169,134,.0024) 89%,rgba(232,169,134,0))}
+  .work h2{margin-inline:auto;max-width:480px}
+  .hero .cta,.duk .cta{padding-inline:clamp(12px,5vw,30px)}
   .work .car-vp{margin-top:24px}
   .work .car-track{gap:0;padding-inline:0}
-  .work-card{width:min(calc(100vw - 80.4px),400px);max-width:none;margin-right:12px}
-  .work-arrows-m{display:flex;justify-content:center;padding-top:24px}
+  .work-card{--u:calc(min(calc(100vw - 69.2px),400px)/401);width:min(calc(100vw - 69.2px),400px);max-width:none;margin-right:12px}
+  .work-ctl{justify-content:center;margin-top:24px}
+  .work-line{display:none}
   .wc-txt p{font-size:calc(15.625*var(--u));line-height:calc(22.5*var(--u) + .02px)}
   .wc-res span{font-size:calc(15.625*var(--u))}
 }
 
-/* ----- 04 Komanda ----- */
-.team{padding:76px 0 16px}
-.team-in{display:flex;flex-direction:column;gap:28px;align-items:center}
-.team-people{display:flex;flex-direction:column;gap:24px;width:100%;max-width:560px}
-.tm{--s:1;--ph:calc(122.6px*var(--s));--pw:calc(136px*var(--s));--pl:12px;--tl:163px;--tr:23px;position:relative;height:110px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:#1f1c19}
-.tm-txt{position:absolute;top:30px;display:flex;flex-direction:column;gap:4px;line-height:22px;white-space:nowrap}
-.tm-txt b{font-weight:500;font-size:17px;letter-spacing:-.24px;color:#fff}
-.tm-txt span{font-weight:400;font-size:15px;letter-spacing:-.18px;color:rgba(255,255,255,.56)}
-.tm--r .tm-txt{left:var(--tr)}
-.tm--l .tm-txt{left:var(--tl)}
-.tm-body{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:110px;overflow:hidden;border-radius:20px}
-.tm-body img,.tm-head img{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);max-width:none;object-fit:cover;pointer-events:none}
-.tm--r .tm-body img{left:auto;right:var(--pr,28px)}
-.tm--l .tm-body img{left:calc(var(--pl) + var(--dx,0px))}
-.tm-body img{top:calc(var(--ty)*var(--s))}
-.tm-frame{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:110px;border:1px solid #312e2b;border-radius:20px;pointer-events:none}
-.tm-head{position:absolute;top:calc(var(--hh)*var(--s)*-1);height:calc(var(--hh)*var(--s));width:var(--pw);overflow:hidden;pointer-events:none}
-.tm--r .tm-head{right:calc(var(--pr,28px) - 1px)}
-.tm--l .tm-head{left:calc(var(--pl) + var(--dx,0px) - 1px)}
-.tm-head img{left:0}
-.tm--a{--ty:-12px;--hh:13px}.tm--d{--ty:-11.66px;--hh:12.66px}.tm--n{--ty:-12.33px;--hh:13.33px;--pr:20px}.tm--k{--ty:-11.66px;--hh:12.66px;--dx:5px}
-.team-story{display:flex;flex-direction:column;gap:18px;width:100%;max-width:560px;padding:24px 20px 26px;border:1px solid rgba(255,255,255,.08);border-radius:30px;background:#1f1c19;overflow:hidden}
-.team-story h2{font-weight:400;font-size:22px;line-height:28px;letter-spacing:-.264px;color:#fff}
-.team-story p{font-size:16px;line-height:24px;letter-spacing:-.192px;color:rgba(255,255,255,.62);margin-bottom:16px}
-.team-story p:last-child{margin-bottom:0;font-weight:500;color:rgba(255,255,255,.92)}
-.team-copy{display:block}
+/* ----- 04 Komanda (Figma 667:5 / 810:852) ----- */
+.team{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:76px 0 28px}
+.team-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:32px}
+.team-people{--bw:167;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;width:100%;max-width:420px}
+/* matai Figmos px, --k = plytelės plotis / --bw */
+.pl{container-type:inline-size}
+.pp{--k:1px;--H:180;--gy:19.7;--gh:160.3;--rg:19.2;--bx:4;--by:23.6;--bd:159;--bh:152.3;--rb:15.2;--py:4.6;--ph:185.5;--sh:20.8;position:relative;height:calc(var(--H)*var(--k))}
+@supports (width:1cqw){.pp{--k:calc(100cqw/var(--bw))}}
+.pp-g{--gp:0px;position:absolute;left:0;right:0;top:calc(var(--gy)*var(--k));height:calc(var(--gh)*var(--k));border-radius:calc(var(--rg)*var(--k))}
+.pp-b{position:absolute;left:calc(var(--bx)*var(--k));top:calc(var(--by)*var(--k));width:calc(var(--bd)*var(--k));height:calc(var(--bh)*var(--k));border-radius:calc(var(--rb)*var(--k));overflow:hidden;background:radial-gradient(80.6% 80.6% at 50% 58%,rgba(138,108,89,.6),rgba(112,88,74,.38) 35%,rgba(64,54,48,.12) 70%,rgba(64,54,48,0)),#1e1b19}
+.pp-b::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.pp-b img{position:absolute;left:0;top:calc((var(--py) - var(--by))*var(--k));width:100%;height:calc(var(--ph)*var(--k));max-width:none}
+.pp-h{position:absolute;z-index:4;left:calc(var(--bx)*var(--k));top:calc(var(--py)*var(--k));width:calc(var(--bd)*var(--k));height:calc((var(--by) - var(--py) + 1.6)*var(--k));overflow:hidden;pointer-events:none}
+.pp-h img{position:absolute;left:0;top:0;width:100%;height:calc(var(--ph)*var(--k));max-width:none}
+.pl b{display:block;margin-top:14px;font-weight:500;font-size:17px;line-height:22px;letter-spacing:-.22px;color:#fff;white-space:nowrap}
+.pl span{display:block;font-size:14.5px;line-height:20px;letter-spacing:-.16px;color:rgba(255,255,255,.56)}
+.team-story{--gp:5px;--gr:29px;--ir:24px;width:100%;max-width:420px}
+.team-gi{--lx1:20px;--lw1:180px;--lx2:calc(100% - 20px);--lw2:210px;padding:22px 28px 24px;background:radial-gradient(330px 290px at 62% calc(100% + 20px),rgba(217,119,87,.28),rgba(217,119,87,.2698) 11%,rgba(217,119,87,.2405) 22%,rgba(217,119,87,.1967) 33%,rgba(217,119,87,.1447) 44%,rgba(217,119,87,.0925) 56%,rgba(217,119,87,.048) 67%,rgba(217,119,87,.0173) 78%,rgba(217,119,87,.0026) 89%,rgba(217,119,87,0)),radial-gradient(260px 200px at 54px -10px,rgba(255,214,190,.1),rgba(255,214,190,.0963) 11%,rgba(255,214,190,.0859) 22%,rgba(255,214,190,.0702) 33%,rgba(255,214,190,.0517) 44%,rgba(255,214,190,.033) 56%,rgba(255,214,190,.0171) 67%,rgba(255,214,190,.0062) 78%,rgba(255,214,190,.0009) 89%,rgba(255,214,190,0)),linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
+.team-gi>*{position:relative}
+.team-grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 100% 0/51px 51px,linear-gradient(180deg,rgba(255,255,255,.07) 1px,transparent 1px) 100% 0/51px 51px;-webkit-mask-image:radial-gradient(300px 240px at 100% 0,#000,transparent);mask-image:radial-gradient(300px 240px at 100% 0,#000,transparent)}
+.team-gi .team-grid{position:absolute}
+.team-h--d{display:none}
+.team-copy p{font-size:17px;line-height:25.5px;letter-spacing:-.012em;color:rgba(255,255,255,.62)}
+.team-copy p+p{margin-top:19.1px}
+.team-copy p:last-child{font-weight:500;color:rgba(255,255,255,.92)}
 .nw{white-space:nowrap}
-@media(max-width:374px){
-  .tm{--s:.82}
-  .tm--l .tm-txt{left:calc(var(--pl) + var(--pw) + 12px);white-space:normal;top:22px;right:10px}
-  .tm--r .tm-txt{top:22px}
+.ic{--i:23.4px;display:inline-block;width:var(--i);height:auto;vertical-align:calc(.34em - var(--i)*.49 + 6px);margin:-6px 6.4px -6px 0;filter:drop-shadow(0 3.9px 14px rgba(67,190,141,.22)) drop-shadow(-1.9px 3.9px 5.8px rgba(0,0,0,.6))}
+.ic-t{filter:drop-shadow(0 3.9px 9px rgba(81,120,196,.32)) drop-shadow(-1.9px 3.9px 5.8px rgba(0,0,0,.6))}
+.fc{--f:23.38px;position:relative;display:inline-block;width:calc(var(--f)*2.4551);height:var(--f);vertical-align:calc(.34em - var(--f)*.5 + 4px);margin:-4px 6.4px -4px 0}
+.fc img{position:absolute;top:0;width:var(--f);height:var(--f);border-radius:50%;object-fit:cover}
+.fc img:nth-child(2){left:calc(var(--f)*.6785)}.fc img:nth-child(3){left:calc(var(--f)*1.3573)}
+.fc img:nth-child(1),.fc img:nth-child(2){-webkit-mask:radial-gradient(circle calc(var(--f)*.5715) at calc(var(--f)*1.1787) 50%,transparent 97%,#000 100%);mask:radial-gradient(circle calc(var(--f)*.5715) at calc(var(--f)*1.1787) 50%,transparent 97%,#000 100%)}
+.ul{position:relative;white-space:nowrap}
+.ul svg{position:absolute;left:0;top:87%;width:100%;height:.36em;max-width:none;transform:rotate(-.75deg);transform-origin:0 50%;overflow:visible;pointer-events:none}
+@media(max-width:374px){.team-gi{padding-inline:22px}.team-copy p{font-size:16px;line-height:24px}.pl b{font-size:16px}.pl span{font-size:14px}}
+@media(max-width:339px){.pl b{font-size:15px;letter-spacing:-.03em}}
+@media(min-width:600px) and (max-width:1199px){
+  .team-people,.team-story{max-width:560px}
+  .team-gi{padding:32px 36px 34px}
 }
-@media(min-width:768px){
-  .team{padding:112px 0 22px}
-  .team-people{gap:20px}
-  .tm{--pl:20px;--tl:180px;--tr:39px}
-  .tm-txt{top:28px;line-height:24px}
-  .tm-txt b{font-size:18px}
-  .tm-txt span{font-size:16px}
-  .team-story{padding:40px;gap:40px}
-  .team-story h2{font-size:28px;line-height:36px;letter-spacing:-.336px}
-  .team-story p{font-size:18px;line-height:26px;letter-spacing:-.216px;margin-bottom:28px}
+@media(min-width:900px) and (max-width:1199px){
+  .team-in{gap:40px}
+  .team-people{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px}
+  .team-story{max-width:860px}
+  .team-copy p{font-size:19px;line-height:28px}
+  .pl b{font-size:18px}.pl span{font-size:15px}
 }
-@media(min-width:1100px){
-  .team{padding-top:136px}
-  .team-in{flex-direction:row;align-items:stretch;gap:20px}
-  .team-people{flex:0 0 400px;width:400px;max-width:none}
-  .team-story{flex:1 1 0;min-width:0;max-width:780px;min-height:500px;justify-content:flex-start;padding-bottom:38px}
+@media(min-width:768px){.team{padding-top:96px}}
+@media(min-width:1024px){.team{padding-top:0}}
+@media(min-width:1200px){
+  .team{padding:0 0 22px}
+  .team-h--m{display:none}
+  .team-in{flex-direction:row;align-items:flex-start;gap:24px}
+  .team-people{--bw:254;flex:0 0 532px;width:532px;max-width:none;gap:26px 24px}
+  .pp{--H:260.5;--gy:28;--gh:232.5;--rg:24.2;--bx:5;--by:32.9;--bd:244;--bh:222.8;--rb:19.2;--py:5.3;--ph:284.7}
+  .pl b{font-size:20px;line-height:26px;letter-spacing:-.26px}
+  .pl span{font-size:16px;line-height:22px;letter-spacing:-.18px}
+  .team-story{--gp:7px;--gr:35px;--ir:28px;flex:1 1 0;min-width:0;max-width:644px;margin-top:28px}
+  .team-gi{--lx1:30px;--lw1:320px;--lx2:calc(100% - 30px);--lw2:380px;min-height:629px;padding:46.5px 40px 44px 50px;background:radial-gradient(520px 360px at 62% calc(100% + 29px),rgba(217,119,87,.26),rgba(217,119,87,.2505) 11%,rgba(217,119,87,.2234) 22%,rgba(217,119,87,.1826) 33%,rgba(217,119,87,.1344) 44%,rgba(217,119,87,.0859) 56%,rgba(217,119,87,.0446) 67%,rgba(217,119,87,.016) 78%,rgba(217,119,87,.0024) 89%,rgba(217,119,87,0)),radial-gradient(420px 260px at 101px -20px,rgba(255,214,190,.09),rgba(255,214,190,.0867) 11%,rgba(255,214,190,.0773) 22%,rgba(255,214,190,.0632) 33%,rgba(255,214,190,.0465) 44%,rgba(255,214,190,.0297) 56%,rgba(255,214,190,.0154) 67%,rgba(255,214,190,.0055) 78%,rgba(255,214,190,.0008) 89%,rgba(255,214,190,0)),linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
+  .team-grid{background-size:63px 63px;-webkit-mask-image:radial-gradient(380px 310px at 100% 0,#000,transparent);mask-image:radial-gradient(380px 310px at 100% 0,#000,transparent)}
+  .team-h--d{display:block;text-align:left!important}
+  .team-copy{margin-top:32px}
+  .team-copy p{font-size:21.5px;line-height:31.43px;letter-spacing:-.02em}
+  .team-copy p+p{margin-top:27.2px}
+  @media(max-width:1359px){.team-copy p{font-size:19px;line-height:28px}.team-copy p+p{margin-top:22px}}
+  .ic{--i:28.3px;margin-right:7.3px}
+  .fc{--f:29.33px;margin-right:7.3px}
 }
 
-/* ----- 13 Pokalbis (forma) ----- */
-.pok{position:relative;overflow:clip;padding:64px 0 40px}
-.pok-glow{position:absolute;left:50%;top:110px;width:360px;height:220px;margin-left:-180px;border-radius:50%;background:rgba(217,119,87,.32);filter:blur(90px);pointer-events:none}
+/* ----- 13 Pokalbis (forma, Figma 391:724 / 810:894) ----- */
+.pok{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:64px 0 28px}
 .pok-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
-.pok h2{max-width:1200px;text-align:center;font-weight:400;font-size:30px;line-height:1.04;letter-spacing:-.036em;color:#fff;text-wrap:balance;margin-bottom:28px}
+.pok h2{max-width:1200px;text-wrap:balance;margin-bottom:28px}
 .br-lg{display:none}
-.pok-card{display:flex;flex-direction:column;gap:10px;width:100%;max-width:1200px;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:26px;background:#1f1c19}
-.pok-form{padding:20px 16px 18px;min-width:0}
-.pok-form h3{font-weight:400;font-size:22px;line-height:normal;letter-spacing:-.02em;color:rgba(255,255,255,.94);margin-bottom:13px}
+.pok-card{--gp:5px;--gr:29px;--ir:24px;width:100%;max-width:1200px}
+.pok-in{--lx1:20px;--lw1:180px;--lx2:calc(100% - 20px);--lw2:210px;display:flex;flex-direction:column;gap:10px;padding:8px;background:radial-gradient(260px 200px at 50px -10px,rgba(255,214,190,.1),rgba(255,214,190,.0963) 11%,rgba(255,214,190,.0859) 22%,rgba(255,214,190,.0702) 33%,rgba(255,214,190,.0517) 44%,rgba(255,214,190,.033) 56%,rgba(255,214,190,.0171) 67%,rgba(255,214,190,.0062) 78%,rgba(255,214,190,.0009) 89%,rgba(255,214,190,0)),radial-gradient(300px 300px at 50% 880px,rgba(217,119,87,.22),rgba(217,119,87,.212) 11%,rgba(217,119,87,.189) 22%,rgba(217,119,87,.1545) 33%,rgba(217,119,87,.1137) 44%,rgba(217,119,87,.0727) 56%,rgba(217,119,87,.0377) 67%,rgba(217,119,87,.0136) 78%,rgba(217,119,87,.002) 89%,rgba(217,119,87,0)),linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
+.pok-form{padding:20px 12px 26px;min-width:0}
+.pok-form h3{font-weight:500;font-size:23px;line-height:30px;letter-spacing:-.02em;color:rgba(255,255,255,.94);margin-bottom:18px}
 .form-msg{display:none;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(34,197,94,.35);border-radius:12px;background:rgba(34,197,94,.1);font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.9)}
-.f-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.field{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}
-.field label{font-weight:500;font-size:13px;line-height:normal;color:rgba(255,255,255,.74);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 12px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0;position:relative}
+.field label{font-weight:500;font-size:14.5px;line-height:19px;letter-spacing:-.005em;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .field .opt{font-weight:400;color:rgba(255,255,255,.4)}
-.field input,.field select,.field textarea{display:block;width:100%;min-width:0;height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background-color:#28241f;color:rgba(255,255,255,.94);font:400 16px/normal 'DM Sans',system-ui,sans-serif;-webkit-appearance:none;appearance:none;outline:0;transition:border-color .2s ease,background-color .2s ease}
-.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.36);opacity:1;font-size:15px}
+.field input,.field select,.field textarea{display:block;width:100%;min-width:0;height:48px;padding:0 16px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background-color:#282420;color:rgba(255,255,255,.94);font:400 16px/normal var(--ff);-webkit-appearance:none;appearance:none;outline:0;transition:border-color .2s ease,background-color .2s ease}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.38);opacity:1}
 .field select,.field input[list]{padding-right:42px;background-repeat:no-repeat;background-position:right 16.25px center;background-size:11.5px 6.5px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11.5' height='6.5' viewBox='0 0 11.5 6.5' fill='none'%3E%3Cpath d='M.75.75L5.75 5.75L10.75.75' stroke='white' stroke-opacity='.45' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .field select{cursor:pointer;text-overflow:ellipsis}
-.field select:required:invalid,.field select:has(option[value=""]:checked){color:rgba(255,255,255,.36)}
+.field select:required:invalid,.field select:has(option[value=""]:checked){color:rgba(255,255,255,.38)}
 .field option{background:#28241f;color:#fff}
 .field input[list]::-webkit-calendar-picker-indicator{position:absolute;right:0;top:0;width:44px;height:100%;opacity:0;cursor:pointer}
 .field input[list]::-webkit-list-button{opacity:0}
-.field textarea{height:auto;min-height:114px;padding:14px 16px;line-height:21px;resize:none}
-.field input:hover,.field select:hover,.field textarea:hover{border-color:rgba(255,255,255,.16)}
+.field textarea{height:auto;min-height:119px;padding:12px 16px;line-height:23px;resize:none}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:rgba(255,255,255,.17)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(217,119,87,.8);background-color:#2c2721;box-shadow:0 0 0 3px rgba(217,119,87,.18)}
 .f-grid.tried input:invalid,.f-grid.tried select:invalid,.f-grid.tried textarea:invalid{border-color:rgba(240,120,100,.75)}
 @media(max-width:599.98px){.f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-grid>.field{grid-column:1/-1}.f-grid>.f-n{grid-column:auto}}
-.cta--full{width:100%;margin-top:11px}
+.cta--full{width:100%;min-height:58px;margin-top:20px}
+.cta.cta--full::before{left:14.4%;right:14.4%;top:auto;bottom:-18px;width:auto;height:44px;margin:0;filter:blur(11px);opacity:1}
 .cta--full[disabled]{opacity:.7;cursor:default;transform:none}
-.pok-note{margin-top:11px;text-align:center;font-size:13px;line-height:normal;color:rgba(255,255,255,.42)}
-.pok-side{padding:22px 18px 24px;border-radius:18px;background:#28241f}
-.pok-side h3{font-weight:400;font-size:19px;line-height:normal;letter-spacing:-.02em;color:rgba(255,255,255,.94);margin-bottom:12px}
-.pok-list{display:flex;flex-direction:column;gap:20px}
-.pok-list li{display:flex;align-items:flex-start;gap:12px}
-.pok-list svg{flex:none;width:20px;height:20px}
-.pok-list div{display:flex;flex-direction:column;gap:4px;min-width:0}
-.pok-list b{font-weight:500;font-size:15px;line-height:19px;color:rgba(255,255,255,.94)}
-.pok-list span{font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.56)}
-.pok-contact{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:13px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;letter-spacing:-.012em;line-height:normal;white-space:nowrap}
+.pok-note{margin-top:15px;text-align:center;text-wrap:balance;font-size:14px;line-height:19px;color:rgba(255,255,255,.42)}
+.pok-side{padding:24px 14px 22px 16px;border:1px solid rgba(255,255,255,.05);border-radius:17px;background:linear-gradient(180deg,#2d2824,#25211d)}
+.pok-side h3{font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.02em;color:rgba(255,255,255,.94);margin-bottom:18px}
+.pok-list{display:flex;flex-direction:column;gap:18px}
+.pok-list li{display:flex;align-items:flex-start;gap:10px}
+.pok-list .tk{width:24px;height:24px}
+.pok-list div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pok-list b{font-weight:500;font-size:16.5px;line-height:23px;letter-spacing:-.028em;color:rgba(255,255,255,.94);text-wrap:balance}
+.pok-list span{font-size:14.5px;line-height:20.5px;letter-spacing:-.012em;color:rgba(255,255,255,.6);text-wrap:pretty}
+.pok-contact{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding-top:21px;border-top:1px solid rgba(255,255,255,.1);font-size:15px;letter-spacing:-.012em;line-height:normal;white-space:nowrap}
 .pok-contact .tel{font-weight:500;color:#fff}
 .pok-contact i{font-style:normal;color:rgba(255,255,255,.4)}
 .pok-contact .mail{color:rgba(255,255,255,.7)}
 .pok-contact a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+@media(max-width:359px){.pok-contact{gap:6px;font-size:14px}.field textarea{min-height:165px}}
 @media(min-width:600px){
-  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 13px}
   .f-c{grid-column:1/-1}
 }
 @media(min-width:768px){
-  .pok{padding:96px 0 60px}
-  .pok-glow{top:150px;width:min(1000px,90vw);height:300px;margin-left:calc(min(1000px,90vw)/-2);filter:blur(90px)}
-  .pok h2{font-size:clamp(34px,calc(34px + 22*(100vw - 768px)/672),56px);margin-bottom:clamp(40px,5vw,64px)}
-  .pok-card{gap:14px;padding:14px}
-  .pok-form{padding:26px 26px 18px}
-  .pok-form h3{font-size:30px;margin-bottom:24px}
-  .field input,.field select{font-size:15px}
-  .field textarea{font-size:15px;min-height:72px;height:72px}
-  .cta--full{margin-top:20px;font-size:16.5px}
-  .pok-note{margin-top:20px}
-  .pok-side{padding:26px 32px 30px}
-  .pok-side h3{font-size:22px;margin-bottom:22px}
-  .pok-list b{font-size:16px;line-height:20px}
-  .pok-contact{justify-content:flex-start;margin-top:24px;font-size:16px;letter-spacing:-.012em}
+  .pok{padding:120px 0 60px}
+  .pok h2{margin-bottom:52px}
+  .pok-card{--gp:6px;--gr:28px;--ir:22px}
+  .pok-in{--lx1:44px;--lw1:500px;--lx2:calc(100% - 60px);--lw2:560px;gap:9px;padding:9px;background:radial-gradient(420px 260px at 150px -20px,rgba(255,214,190,.08),rgba(255,214,190,.0771) 11%,rgba(255,214,190,.0687) 22%,rgba(255,214,190,.0562) 33%,rgba(255,214,190,.0413) 44%,rgba(255,214,190,.0264) 56%,rgba(255,214,190,.0137) 67%,rgba(255,214,190,.0049) 78%,rgba(255,214,190,.0007) 89%,rgba(255,214,190,0)),radial-gradient(620px 360px at 32% calc(100% + 60px),rgba(217,119,87,.24),rgba(217,119,87,.2312) 11%,rgba(217,119,87,.2062) 22%,rgba(217,119,87,.1686) 33%,rgba(217,119,87,.124) 44%,rgba(217,119,87,.0793) 56%,rgba(217,119,87,.0412) 67%,rgba(217,119,87,.0148) 78%,rgba(217,119,87,.0022) 89%,rgba(217,119,87,0)),linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
+  .pok-form{padding:28px 25px 24px}
+  .pok-form h3{font-size:28px;line-height:36px;margin-bottom:22px}
+  .field label{font-size:15px}
+  .field input,.field select,.field textarea{height:46px;padding-inline:17px;font-size:16.5px}
+  .field textarea{min-height:74px;height:74px;padding-block:13px;line-height:24px}
+  .cta--full{margin-top:22px;font-size:16.5px}
+  .pok-note{margin-top:16px;font-size:15px;line-height:20px}
+  .pok-side{padding:28px 24px 26px 30px;border-radius:16px}
+  .pok-side h3{font-size:24px;line-height:31px;margin-bottom:22px}
+  .pok-list{gap:15px}
+  .pok-list li{gap:11px}
+  .pok-list .tk{width:26px;height:26px}
+  .pok-list b{font-size:18px;line-height:24px;letter-spacing:-.012em}
+  .pok-list span{font-size:16px;line-height:22px;letter-spacing:-.005em}
+  .pok-contact{justify-content:flex-start;margin-top:26px;padding-top:24px;font-size:16px;letter-spacing:-.012em}
 }
 @media(min-width:900px){
   .f-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .f-a{grid-column:span 2}
   .f-b{grid-column:span 3}
 }
+@media(min-width:900px) and (max-width:1279px){.pok-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}}
 @media(min-width:1000px){.br-lg{display:inline}}
 @media(min-width:1280px){
-  .pok{padding-top:120px}
-  .pok-card{flex-direction:row;align-items:stretch}
-  .pok-form{flex:1 1 0}
-  .pok-side{flex:0 0 400px;width:400px;align-self:stretch}
+  .pok-in{flex-direction:row;align-items:stretch;gap:26px;padding-left:34px;min-height:605px}
+  .pok-form{flex:1 1 0;padding:28px 0 12px}
+  .pok-side{display:flex;flex-direction:column;flex:0 0 414px;width:414px;align-self:stretch}
+  .pok-list{flex:1 1 auto}
+  .pok-contact{margin-top:20px}
 }
 
-/* ----- 13a DUK ----- */
-.duk{padding:56px 0 64px}
-.duk-wrap{display:flex;flex-direction:column;align-items:center}
-.duk h2{text-align:center;font-weight:400;font-size:30px;line-height:1.04;letter-spacing:-.036em;color:#fff;margin-bottom:24px}
-.dq-list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:800px;padding:8px;border:1px solid rgba(255,255,255,.08);border-radius:26px;background:#1f1c19}
-.dq{border-radius:16px;background:#28241f;overflow:hidden}
+/* ----- 13a DUK (Figma 694:5 / 810:1151) ----- */
+.duk{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:56px 0 64px}
+.duk-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.duk-fr{position:relative;width:100%;max-width:1200px}
+.duk-fr::before,.duk-fr::after{content:"";position:absolute;top:24px;bottom:-30px;left:0;width:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.09) 16%,rgba(255,255,255,.09) 94%,rgba(255,255,255,0));pointer-events:none}
+.duk-fr::after{left:auto;right:0}
+.duk h2{margin-bottom:30px}
+.dq-list{width:100%;border-top:1px solid rgba(255,255,255,.09)}
+.dq{position:relative;border-bottom:1px solid rgba(255,255,255,.09)}
+.dq::before{content:"";position:absolute;inset:0;background:radial-gradient(165px 203px at 140px 0,rgba(232,150,112,.16),rgba(232,150,112,.1541) 11%,rgba(232,150,112,.1374) 22%,rgba(232,150,112,.1124) 33%,rgba(232,150,112,.0827) 44%,rgba(232,150,112,.0529) 56%,rgba(232,150,112,.0274) 67%,rgba(232,150,112,.0099) 78%,rgba(232,150,112,.0015) 89%,rgba(232,150,112,0));opacity:0;transition:opacity .35s ease;pointer-events:none}
+.dq::after{content:"";position:absolute;left:14px;top:-1px;width:230px;height:1px;background:linear-gradient(90deg,rgba(255,200,170,0),rgba(255,200,170,.6),rgba(255,200,170,0));opacity:0;transition:opacity .35s ease;pointer-events:none}
+.dq.is-open::before,.dq.is-open::after{opacity:1}
 .dq h3{font:inherit}
-.dq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:16px 14px 16px 16px;text-align:left;font-weight:400;font-size:16px;line-height:normal;letter-spacing:-.015em;color:rgba(255,255,255,.94);border-radius:16px}
-.dq-q span{flex:1 1 0;min-width:0}
-.dq-i{position:relative;flex:none;width:28px;height:28px;border-radius:14px;background:#fff}
-.dq-i::before,.dq-i::after{content:"";position:absolute;background:#141210;border-radius:1px}
-.dq-i::before{left:8px;top:13px;width:12px;height:2px}
-.dq-i::after{left:13px;top:8px;width:2px;height:12px;transition:transform .28s ease,opacity .2s ease}
-.dq.is-open .dq-i::after{transform:scaleY(0);opacity:0}
-.dq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility 0s linear .32s}
+.dq-q{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:68px;padding:18px 14px 18px 16px;text-align:left;font-weight:500;font-size:17px;line-height:23px;letter-spacing:-.015em;color:rgba(255,255,255,.94);transition:padding .32s ease}
+.dq-q span{flex:1 1 0;min-width:0;text-wrap:balance}
+.dq-i{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(90% 60% at 50% 0,rgba(232,232,232,.16),rgba(232,232,232,0)),#2c2825;box-shadow:inset 0 0 0 .8px #393532,0 -1.7px 0 -.6px rgba(112,112,112,.25),-1.7px 2.5px 13.6px rgba(0,0,0,.25)}
+.dq-i::before,.dq-i::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:2px;margin:-1px 0 0 -7.5px;background:#fff;border-radius:1px}
+.dq-i::after{transform:rotate(90deg);transition:transform .28s ease,opacity .2s ease}
+.dq.is-open .dq-i::after{transform:rotate(90deg) scaleX(0);opacity:0}
+.dq-a{position:relative;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility 0s linear .32s}
 .dq.is-open .dq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s ease,visibility 0s}
 .dq-a-in{min-height:0;overflow:hidden}
+.dq h3{transition:margin .32s ease}
 .dq.is-open h3{margin-bottom:-6px}
-.dq-a p{padding:0 14px 16px 16px;font-size:15px;line-height:23px;color:rgba(255,255,255,.56)}
-.dq-a b{font-weight:500;color:rgba(255,255,255,.9)}
-.duk-more{margin-top:32px;font-size:22px;line-height:normal;letter-spacing:-.02em;color:#fff;text-align:center}
-.duk-sub{margin:8px 0 14px;font-size:16px;line-height:normal;color:rgba(255,255,255,.56);text-align:center}
+.dq-a p{padding:0 24px 24px 16px;font-size:15.5px;line-height:23px;letter-spacing:-.012em;color:rgba(255,255,255,.6);text-wrap:pretty}
+.dq-a b{font-weight:500;color:rgba(255,255,255,.92)}
+@media(hover:hover){.dq-q:hover{color:#fff}}
+.duk-more{margin-top:46px;font-size:22px;line-height:29px;letter-spacing:-.02em;color:#fff;text-align:center}
+.duk-sub{margin:6px 0 20px;font-size:16px;line-height:21px;color:rgba(255,255,255,.56);text-align:center}
 @media(min-width:768px){
   .duk{padding:82px 0 154px}
-  .duk h2{font-size:clamp(34px,calc(34px + 22*(100vw - 768px)/672),56px);margin-bottom:56px}
-  .dq-list{gap:10px;padding:14px}
-  .dq-q{min-height:68px;padding:20px 18px 20px 24px;font-size:19px}
-  .dq.is-open h3{margin-bottom:-10px}
-  .dq-a p{max-width:704px;padding:0 24px 20px;font-size:15.5px}
-  .duk-more{margin-top:56px;font-size:26px}
-  .duk-sub{margin:8px 0 26px;font-size:16.5px}
+  .duk h2{margin-bottom:56px}
+  .duk-fr::before,.duk-fr::after{top:-40px;bottom:-46px}
+  .dq-q{min-height:80px;padding:23px 32px 23px 34px;font-size:21px;line-height:28px;gap:24px}
+  .dq.is-open .dq-q{padding-top:26px;color:#fff}
+  .dq-i{width:34px;height:34px}
+  .dq-i::before,.dq-i::after{width:16px;margin-left:-8px}
+  .dq.is-open h3{margin-bottom:-15px}
+  .dq::before{background:radial-gradient(340px 148px at 300px 0,rgba(232,150,112,.17),rgba(232,150,112,.1638) 11%,rgba(232,150,112,.146) 22%,rgba(232,150,112,.1194) 33%,rgba(232,150,112,.0878) 44%,rgba(232,150,112,.0562) 56%,rgba(232,150,112,.0291) 67%,rgba(232,150,112,.0105) 78%,rgba(232,150,112,.0016) 89%,rgba(232,150,112,0))}
+  .dq::after{left:70px;width:460px}
+  .dq-a p{max-width:770px;padding:0 24px 30px 34px;font-size:16.5px;line-height:25px}
+  .duk-more{margin-top:54px;font-size:26px;line-height:34px}
+  .duk-sub{margin:8px 0 26px;font-size:16.5px;line-height:21px}
 }
+
+/* švytėjimai ir žvaigždės (sugeneruota iš Figmos elipsių, profilis (1-r²)³) */
+.rev{--cw:min(340px,max(276px,23.6vw))}
+.gw-rev{background:radial-gradient(260px 150px at calc(50% - var(--cw) - 15px) calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at 50% calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at calc(50% + var(--cw) + 15px) calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% - var(--cw) - 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at 50% 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% + var(--cw) + 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% - var(--cw) - 15px) calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at 50% calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% + var(--cw) + 15px) calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(650px 310px at 50% calc(50% + 41.5px),rgba(232,165,128,.1),rgba(232,165,128,.0963) 11%,rgba(232,165,128,.0859) 22%,rgba(232,165,128,.0702) 33%,rgba(232,165,128,.0517) 44%,rgba(232,165,128,.033) 56%,rgba(232,165,128,.0171) 67%,rgba(232,165,128,.0062) 78%,rgba(232,165,128,.0009) 89%,rgba(232,165,128,0)),radial-gradient(650px 165px at 50% calc(100% - 183px),rgba(232,165,128,.18),rgba(232,165,128,.1734) 11%,rgba(232,165,128,.1546) 22%,rgba(232,165,128,.1264) 33%,rgba(232,165,128,.093) 44%,rgba(232,165,128,.0595) 56%,rgba(232,165,128,.0309) 67%,rgba(232,165,128,.0111) 78%,rgba(232,165,128,.0017) 89%,rgba(232,165,128,0)),radial-gradient(650px 145px at 50% 268px,rgba(232,165,128,.14),rgba(232,165,128,.1349) 11%,rgba(232,165,128,.1203) 22%,rgba(232,165,128,.0983) 33%,rgba(232,165,128,.0723) 44%,rgba(232,165,128,.0463) 56%,rgba(232,165,128,.024) 67%,rgba(232,165,128,.0086) 78%,rgba(232,165,128,.0013) 89%,rgba(232,165,128,0))}
+.gw-m.gw-rev{background:radial-gradient(222px 183px at calc(50% - 68px) 196px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% + 87.5px) 418px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 68px) 574px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 90px) 761px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 78px) 937px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% + 99px) 1062px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0))}
+.gw-team{background:radial-gradient(442px 346.5px at calc(50% + 278px) 346.5px,rgba(217,119,87,.24),rgba(217,119,87,.24) 11%,rgba(217,119,87,.2398) 22%,rgba(217,119,87,.2383) 33%,rgba(217,119,87,.2318) 44%,rgba(217,119,87,.2127) 56%,rgba(217,119,87,.1706) 67%,rgba(217,119,87,.1008) 78%,rgba(217,119,87,.026) 89%,rgba(217,119,87,0)),radial-gradient(720px 346.5px at 50% 346.5px,rgba(112,82,64,.15),rgba(112,82,64,.1445) 11%,rgba(112,82,64,.1289) 22%,rgba(112,82,64,.1053) 33%,rgba(112,82,64,.0775) 44%,rgba(112,82,64,.0496) 56%,rgba(112,82,64,.0257) 67%,rgba(112,82,64,.0092) 78%,rgba(112,82,64,.0014) 89%,rgba(112,82,64,0))}
+.gw-m.gw-team{background:radial-gradient(260px 310px at 50% 417px,rgba(217,119,87,.16),rgba(217,119,87,.1541) 11%,rgba(217,119,87,.1374) 22%,rgba(217,119,87,.1124) 33%,rgba(217,119,87,.0827) 44%,rgba(217,119,87,.0529) 56%,rgba(217,119,87,.0274) 67%,rgba(217,119,87,.0099) 78%,rgba(217,119,87,.0015) 89%,rgba(217,119,87,0)),radial-gradient(280px 317px at 50% 945px,rgba(217,119,87,.24),rgba(217,119,87,.2312) 11%,rgba(217,119,87,.2062) 22%,rgba(217,119,87,.1686) 33%,rgba(217,119,87,.124) 44%,rgba(217,119,87,.0793) 56%,rgba(217,119,87,.0412) 67%,rgba(217,119,87,.0148) 78%,rgba(217,119,87,.0022) 89%,rgba(217,119,87,0))}
+.gw-pok{background:radial-gradient(640px 286px at 50% 286px,rgba(232,150,112,.28),rgba(232,150,112,.2698) 11%,rgba(232,150,112,.2405) 22%,rgba(232,150,112,.1967) 33%,rgba(232,150,112,.1447) 44%,rgba(232,150,112,.0925) 56%,rgba(232,150,112,.048) 67%,rgba(232,150,112,.0173) 78%,rgba(232,150,112,.0026) 89%,rgba(232,150,112,0)),radial-gradient(820px 378.5px at 50% 574.5px,rgba(217,119,87,.2),rgba(217,119,87,.2) 11%,rgba(217,119,87,.1998) 22%,rgba(217,119,87,.1981) 33%,rgba(217,119,87,.1909) 44%,rgba(217,119,87,.1703) 56%,rgba(217,119,87,.1269) 67%,rgba(217,119,87,.0629) 78%,rgba(217,119,87,.0103) 89%,rgba(217,119,87,0))}
+.gw-m.gw-pok{background:radial-gradient(330px 195px at 50% 195px,rgba(232,150,112,.24),rgba(232,150,112,.2312) 11%,rgba(232,150,112,.2062) 22%,rgba(232,150,112,.1686) 33%,rgba(232,150,112,.124) 44%,rgba(232,150,112,.0793) 56%,rgba(232,150,112,.0412) 67%,rgba(232,150,112,.0148) 78%,rgba(232,150,112,.0022) 89%,rgba(232,150,112,0)),radial-gradient(320px 755px at 50% 912px,rgba(217,119,87,.13),rgba(217,119,87,.1252) 11%,rgba(217,119,87,.1117) 22%,rgba(217,119,87,.0913) 33%,rgba(217,119,87,.0672) 44%,rgba(217,119,87,.043) 56%,rgba(217,119,87,.0223) 67%,rgba(217,119,87,.008) 78%,rgba(217,119,87,.0012) 89%,rgba(217,119,87,0))}
+.gw-duk{background:radial-gradient(600px 517px at calc(50% + 610px) 747px,rgba(226,145,108,.12),rgba(226,145,108,.1156) 11%,rgba(226,145,108,.1031) 22%,rgba(226,145,108,.0843) 33%,rgba(226,145,108,.062) 44%,rgba(226,145,108,.0397) 56%,rgba(226,145,108,.0206) 67%,rgba(226,145,108,.0074) 78%,rgba(226,145,108,.0011) 89%,rgba(226,145,108,0)),radial-gradient(560px 380px at calc(50% - 660px) 380px,rgba(226,145,108,.12),rgba(226,145,108,.1156) 11%,rgba(226,145,108,.1031) 22%,rgba(226,145,108,.0843) 33%,rgba(226,145,108,.062) 44%,rgba(226,145,108,.0397) 56%,rgba(226,145,108,.0206) 67%,rgba(226,145,108,.0074) 78%,rgba(226,145,108,.0011) 89%,rgba(226,145,108,0))}
+.gw-m.gw-duk{background:radial-gradient(320px 380px at calc(50% + 195px) 668px,rgba(226,145,108,.13),rgba(226,145,108,.1252) 11%,rgba(226,145,108,.1117) 22%,rgba(226,145,108,.0913) 33%,rgba(226,145,108,.0672) 44%,rgba(226,145,108,.043) 56%,rgba(226,145,108,.0223) 67%,rgba(226,145,108,.008) 78%,rgba(226,145,108,.0012) 89%,rgba(226,145,108,0)),radial-gradient(320px 288px at calc(50% - 195px) 288px,rgba(226,145,108,.13),rgba(226,145,108,.1252) 11%,rgba(226,145,108,.1117) 22%,rgba(226,145,108,.0913) 33%,rgba(226,145,108,.0672) 44%,rgba(226,145,108,.043) 56%,rgba(226,145,108,.0223) 67%,rgba(226,145,108,.008) 78%,rgba(226,145,108,.0012) 89%,rgba(226,145,108,0))}
+.st-rev{box-shadow:542px 904px rgba(255,232,218,.16),1234px 962px rgba(255,232,218,.47),699px 961px rgba(255,232,218,.47),435px 961px rgba(255,232,218,.16),588px 957px rgba(255,232,218,.16),815px 961px rgba(255,232,218,.16),694px 216px rgba(255,232,218,.47),1008px 211px rgba(255,232,218,.16),531px 223px rgba(255,232,218,.47),325px 208px rgba(255,232,218,.16),1147px 193px rgba(255,232,218,.47),240px 192px rgba(255,232,218,.47)}.st-rev::after{box-shadow:1095px 959px rgba(255,232,218,.16),217px 957px rgba(255,232,218,.16),329px 968px rgba(255,232,218,.47),924px 201px rgba(255,232,218,.47),457px 201px rgba(255,232,218,.47)}
+.st-rev-m{box-shadow:47px 132px rgba(255,232,218,.3),372px 389px rgba(255,232,218,.4),29px 506px rgba(255,232,218,.3),13px 541px rgba(255,232,218,.4),14px 923px rgba(255,232,218,.4),379px 1036px rgba(255,232,218,.4),12px 726px rgba(255,232,218,.4),152px 503px rgba(255,232,218,.3),328px 509px rgba(255,232,218,.3),12px 193px rgba(255,232,218,.4),318px 142px rgba(255,232,218,.3),196px 135px rgba(255,232,218,.4),17px 747px rgba(255,232,218,.3),116px 142px rgba(255,232,218,.4),377px 463px rgba(255,232,218,.4)}
+.st-team{box-shadow:871px 647px rgba(255,232,218,.6),983px 623px rgba(255,232,218,.4),1203px 601px rgba(255,232,218,.6),1273px 505px rgba(255,232,218,.5),717px 575px rgba(255,232,218,.4)}.st-team::after{box-shadow:753px 631px rgba(255,232,218,.5),1104px 641px rgba(255,232,218,.4),1267px 639px rgba(255,232,218,.35)}
+.st-team-m{box-shadow:153px 1220px rgba(255,232,218,.6),239px 1214px rgba(255,232,218,.45),351px 1159px rgba(255,232,218,.5),33px 1119px rgba(255,232,218,.4)}.st-team-m::after{box-shadow:65px 1217px rgba(255,232,218,.5),315px 1218px rgba(255,232,218,.4)}
+.st-duk{box-shadow:60px 150px rgba(255,226,208,.5),34px 420px rgba(255,226,208,.4),70px 560px rgba(255,226,208,.35),1352px 260px rgba(255,226,208,.5),1370px 640px rgba(255,226,208,.5),1402px 760px rgba(255,226,208,.4),1020px 300px rgba(255,226,208,.35),1180px 420px rgba(255,226,208,.3),900px 860px rgba(255,226,208,.4),1240px 905px rgba(255,226,208,.45),300px 900px rgba(255,226,208,.25)}.st-duk::after{box-shadow:88px 318px rgba(255,226,208,.5),1384px 420px rgba(255,226,208,.45),1346px 840px rgba(255,226,208,.45),1084px 610px rgba(255,226,208,.35)}
+.st-duk-m{box-shadow:10px 200px rgba(255,226,208,.5),380px 420px rgba(255,226,208,.5),382px 690px rgba(255,226,208,.4),300px 760px rgba(255,226,208,.35),60px 130px rgba(255,226,208,.35)}.st-duk-m::after{box-shadow:8px 330px rgba(255,226,208,.4),378px 560px rgba(255,226,208,.45)}
 
 /* ----- 14 Footer ----- */
 .ft{position:relative;padding:56px 0 32px}
@@ -517,7 +652,7 @@ ul,ol{list-style:none}
 }
 /* Pločiai be Figmos maketo (iki 389 ir 600-1179 px): antraštės ir DUK klausimai be vieno žodžio paskutinėje eilutėje. 390 ir 1440 px lieka kaip Figmoje. */
 @media(max-width:389.98px),(min-width:600px) and (max-width:1179.98px){
-  .work h2,.team-story h2,.dq-q span{text-wrap:balance}
+  .work h2,.rev h2,.cmp h2,.team-h,.dq-q span{text-wrap:balance}
 }
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -755,15 +890,16 @@ ul,ol{list-style:none}
 </header>
 <main id="turinys">
 <section class="hero" aria-labelledby="heroH1">
+  <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="/img/hero-m.webp" width="780" height="1552"><img src="/img/hero-d.webp" width="2304" height="1303" alt="" loading="eager" decoding="async" fetchpriority="high"></picture></div>
   <div class="wrap">
     <p class="bubble"><span>DIRBTINIO INTELEKTO MOKYMAI ĮMONĖMS</span></p>
-    <h1 id="heroH1">Ateitis atvažiuoja<br class="m-only"> į Tavo biurą.</h1>
-    <p class="hero-sub">Kartu sudarom strategiją, įdiegiam savo sukurtą sistemą ir per 2 dienas išmokom komandą kurti AI darbuotojus. Jie perima rutiną, <strong>verslas auga be naujų žmonių samdymo</strong>, o&nbsp;Tau lieka laiko svarbiausiems sprendimams ir&nbsp;klientams.</p>
+    <h1 id="heroH1">Kasdieniai darbai<br> 10&nbsp;kartų greičiau.</h1>
+    <p class="hero-sub">Per 2 dienas išmokom Tave ir komandą kurti AI darbuotojus,<br class="d-only"> kad verslas augtų ne tik tada, kai samdai naujų žmonių.</p>
     <a class="cta" href="#pokalbis"><span>Rezervuok nemokamą pokalbį</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <div class="trust">
-      <div class="trust-i"><img src="/img/30a4cf58f2.webp" width="60" height="57" alt="" loading="eager" decoding="async"><div class="trust-t"><b>4.9 iš 5 įvertinimas</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Trustpilot platformoje<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
-      <div class="trust-i"><img src="/img/3a7f67c8fe.webp" width="60" height="57" alt="" loading="eager" decoding="async"><div class="trust-t"><b>Pinigų grąžinimo garantija</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Vienintelė Lietuvoje<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
-      <div class="trust-i"><img src="/img/4739eba4eb.webp" width="60" height="57" alt="" loading="eager" decoding="async"><div class="trust-t"><b>30 dienų pagalba</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Po mokymų<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
+      <div class="trust-i"><img src="/img/zenklas-tp.webp" width="160" height="156" alt="" loading="eager" decoding="async" style="--gc:rgba(67,190,141,.25)"><div class="trust-t"><b>4.9 iš 5 įvertinimas</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Trustpilot platformoje<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
+      <div class="trust-i"><img src="/img/zenklas-gar.webp" width="160" height="156" alt="" loading="eager" decoding="async" style="--gc:rgba(74,108,173,.25)"><div class="trust-t"><b>Pinigų grąžinimo garantija</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Vienintelė Lietuvoje<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
+      <div class="trust-i"><img src="/img/zenklas-pag.webp" width="160" height="156" alt="" loading="eager" decoding="async" style="--gc:rgba(164,146,227,.25)"><div class="trust-t"><b>30 dienų pagalba</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Po mokymų<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
     </div>
     <div class="logos">
       <p class="logos-h" id="logosH">DIRBOME SU</p>
@@ -791,16 +927,13 @@ ul,ol{list-style:none}
 </section>
 
 <section class="work" id="darbai" aria-labelledby="workH2">
+  <div class="work-bg" aria-hidden="true"></div>
   <div class="car-head">
-    <h2 id="workH2">Kur dirbtinis intelektas gali būti naudingas Tavo versle?</h2>
-    <div class="arrows" role="group" aria-label="Darbų kortelių naršymas">
-      <button class="arr js-prev" type="button" aria-label="Ankstesnė kortelė"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 16L3 10L9 4"/></svg></button>
-      <button class="arr js-next" type="button" aria-label="Kita kortelė"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 16L17 10L11 4"/></svg></button>
-    </div>
+    <h2 id="workH2">Kur dirbtinis intelektas gali<br class="m-only"> būti naudingas Tavo versle?</h2>
   </div>
   <div class="car-vp" data-car="work" tabindex="0" role="region" aria-roledescription="karuselė" aria-label="AI darbuotojų darbai">
     <div class="car-track">
-      <article class="car-slide work-card" data-i="01" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="01" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-calc"/></svg></span><h3>Sąmatos ir pasiūlymai</h3><p>Iš užklausos suskaičiuoja sąmatą pagal Tavo įkainius ir pateikia ją klientui.</p></div>
           <div class="wc-img wa" data-wa="01" role="img" aria-label="Brėžinys A-12.pdf ir paruošta sąmata: metalo konstrukcijos, suvirinimo darbai, dažymas, montavimas objekte"><img class="wa-b" src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async"><div class="ly" style="left:59.366%;top:5.2419%;width:35.7349%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:279.8387%;left:0.0%;top:-2176.0%"></span></div><div class="ly" style="left:24.7839%;top:24.1935%;width:44.9568%;height:14.5161%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:222.4359%;left:0.0%;top:-692.5926%"></span></div><div class="ly" style="left:24.928%;top:20.1613%;width:49.7118%;height:11.4247%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:201.1594%;left:-91.5942%;top:-880.0%"></span></div><div class="ly" style="left:24.3516%;top:23.7903%;width:2.0173%;height:1.8817%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:4957.1429%;left:-4800.0%;top:-7771.4286%"></span></div><div class="ly" style="left:68.1556%;top:23.7903%;width:2.0173%;height:1.8817%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:4957.1429%;left:0.0%;top:-8157.1429%"></span></div><div class="ly" style="left:53.17%;top:37.2312%;width:2.0173%;height:1.8817%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:4957.1429%;left:-128.5714%;top:-8157.1429%"></span></div><div class="ly" style="left:41.7867%;top:17.3387%;width:9.0778%;height:2.957%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:1101.5873%;left:-866.6667%;top:-4945.4545%"></span></div><div class="ly" style="left:75.3602%;top:26.7473%;width:7.9251%;height:2.957%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:1261.8182%;left:-1114.5455%;top:-4945.4545%"></span></div><div class="ly" style="left:4.8991%;top:49.5968%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1622.6415%"></span><div class="ly" style="left:89.4569%;top:0.0%;width:10.2236%;height:50.9434%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:1084.375%;left:-393.75%;top:-4029.6296%"></span></div></div><div class="ly" style="left:4.8991%;top:59.8118%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1730.1887%"></span><div class="ly" style="left:87.0607%;top:0.0%;width:12.6198%;height:45.283%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:878.481%;left:-405.0633%;top:-4533.3333%"></span></div></div><div class="ly" style="left:4.8991%;top:70.0269%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1837.7358%"></span><div class="ly" style="left:85.4633%;top:0.0%;width:14.2173%;height:45.283%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:779.7753%;left:-452.809%;top:-4533.3333%"></span></div></div><div class="ly" style="left:4.8991%;top:80.2419%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1945.283%"></span><div class="ly" style="left:92.492%;top:0.0%;width:7.3482%;height:45.283%"><span class="lc"><img src="/img/715e774ac1.webp" width="694" height="1156" alt="" loading="lazy" decoding="async" style="width:1508.6957%;left:-1078.2609%;top:-4533.3333%"></span></div></div></div>
@@ -808,7 +941,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>90% mažiau laiko</b><span>25 minutės vietoj pusdienio.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="02" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="02" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-inbox"/></svg></span><h3>Klientų užklausos</h3><p>Atsako į užklausas paštu, WhatsApp ir svetainėje, kol klientas dar renkasi.</p></div>
           <div class="wc-img wa" data-wa="02" role="img" aria-label="Klientas klausia apie kainą ir terminą, AI darbuotojas atsako ir išsiunčia pasiūlymą"><img class="wa-b" src="/img/cc5ee7599c.webp" width="694" height="1214" alt="" loading="lazy" decoding="async"><div class="ly" style="left:4.8991%;top:15.8602%;width:72.6225%;height:20.9677%"><span class="lc"><img src="/img/cc5ee7599c.webp" width="694" height="1214" alt="" loading="lazy" decoding="async" style="width:137.6984%;left:0.0%;top:-637.1795%"></span></div><div class="ly" style="left:22.4784%;top:39.5161%;width:72.6225%;height:32.5269%"><span class="lc"><img src="/img/cc5ee7599c.webp" width="694" height="1214" alt="" loading="lazy" decoding="async" style="width:137.6984%;left:0.0%;top:-309.0909%"></span><div class="ly" style="left:5.9524%;top:45.4545%;width:48.8095%;height:24.7934%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/cc5ee7599c.webp" width="694" height="1214" alt="" loading="lazy" decoding="async" style="width:282.1138%;left:0.0%;top:-1923.3333%"></span></div><div class="ly" style="left:5.9524%;top:78.5124%;width:41.6667%;height:10.3306%"><span class="lc"><img src="/img/cc5ee7599c.webp" width="694" height="1214" alt="" loading="lazy" decoding="async" style="width:330.4762%;left:-119.0476%;top:-4616.0%"></span></div></div></div>
@@ -816,7 +949,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>3 kartus</b><span>Greitesnis atsakymo laikas.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="03" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="03" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-phone"/></svg></span><h3>Pardavimai iš senų klientų</h3><p>Randa atšalusius klientus, primena, kam skambinti, ir paruošia pasiūlymą.</p></div>
           <div class="wc-img wa" data-wa="03" role="img" aria-label="Klientų bazės sąrašas: nekalbinti 6+ mėn. klientai su būsenomis Skambinti, Pasiūlymas ir Priminta"><img class="wa-b" src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async"><div class="ly" style="left:4.8991%;top:18.6828%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-821.978%"></span><div class="ly" style="left:72.524%;top:7.6923%;width:27.476%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:403.4884%;left:0.0%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:33.7366%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-926.3736%"></span><div class="ly" style="left:74.4409%;top:7.6923%;width:25.5591%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:433.75%;left:-110.0%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:48.7903%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1030.7692%"></span><div class="ly" style="left:79.2332%;top:7.6923%;width:20.7668%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:533.8462%;left:-261.5385%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:63.8441%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1135.1648%"></span><div class="ly" style="left:79.2332%;top:7.6923%;width:20.7668%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:533.8462%;left:-364.6154%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:78.8978%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1239.5604%"></span><div class="ly" style="left:79.2332%;top:7.6923%;width:20.7668%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b1b14a01a1.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:533.8462%;left:0.0%;top:-2554.0%"></span></div></div></div>
@@ -824,7 +957,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>Iki 4 valandų</b><span>Kasdien grįžta pardavimams.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="04" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="04" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-clock"/></svg></span><h3>Darbo laikas ir sąskaitos</h3><p>Surenka darbo laiką iš tachografų ar objektų ir sudaro ataskaitas su sąskaitomis.</p></div>
           <div class="wc-img wa" data-wa="04" role="img" aria-label="Tachografų failų suvestinė: darbuotojų spalio mėnesio darbo laikas valandomis"><img class="wa-b" src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async"><div class="ly" style="left:73.487%;top:5.2419%;width:21.6138%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:462.6667%;left:0.0%;top:-2066.0%"></span></div><div class="ly" style="left:4.8991%;top:25.4032%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1411.3208%"></span><div class="ly" style="left:85.9425%;top:0.0%;width:13.738%;height:45.283%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:806.9767%;left:-179.0698%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:35.6183%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1518.8679%"></span><div class="ly" style="left:85.623%;top:0.0%;width:14.0575%;height:45.283%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:788.6364%;left:-277.2727%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:45.8333%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1626.4151%"></span><div class="ly" style="left:85.9425%;top:0.0%;width:13.738%;height:45.283%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:806.9767%;left:-390.6977%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:56.0484%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1733.9623%"></span><div class="ly" style="left:85.3035%;top:0.0%;width:14.377%;height:45.283%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:771.1111%;left:-473.3333%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:66.2634%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1841.5094%"></span><div class="ly" style="left:87.2204%;top:0.0%;width:12.4601%;height:45.283%"><span class="lc"><img src="/img/cc95b2f88d.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:889.7436%;left:-666.6667%;top:-4304.1667%"></span></div></div></div>
@@ -832,7 +965,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>5 kartus greičiau</b><span>Savaitės darbas per 1 dieną.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="05" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="05" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-ruler"/></svg></span><h3>Medžiagų išrankos</h3><p>Perskaito brėžinius ir surašo medžiagas su kiekiais į vieną Excel lentelę.</p></div>
           <div class="wc-img wa" data-wa="05" role="img" aria-label="Medžiagų išranka iš brėžinio K-07.dwg: vamzdis, lakštas, kampuotis, varžtai ir flanšai su kiekiais"><img class="wa-b" src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async"><div class="ly" style="left:59.9424%;top:5.2419%;width:35.1585%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:284.4262%;left:0.0%;top:-2066.0%"></span></div><div class="ly" style="left:4.8991%;top:27.0161%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1411.3208%"></span><div class="ly" style="left:89.6166%;top:0.0%;width:9.9042%;height:43.3962%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:1119.3548%;left:-891.9355%;top:-4491.3043%"></span></div></div><div class="ly" style="left:4.8991%;top:37.2312%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1518.8679%"></span><div class="ly" style="left:88.6581%;top:0.0%;width:11.0224%;height:45.283%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:1005.7971%;left:-359.4203%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:47.4462%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1626.4151%"></span><div class="ly" style="left:90.7348%;top:0.0%;width:9.1054%;height:45.283%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:1217.5439%;left:-563.1579%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:57.6613%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1733.9623%"></span><div class="ly" style="left:84.6645%;top:0.0%;width:15.016%;height:45.283%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:738.2979%;left:-406.383%;top:-4304.1667%"></span></div></div><div class="ly" style="left:4.8991%;top:67.8763%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1841.5094%"></span><div class="ly" style="left:88.6581%;top:0.0%;width:11.0224%;height:45.283%"><span class="lc"><img src="/img/218c55b53b.webp" width="694" height="1083" alt="" loading="lazy" decoding="async" style="width:1005.7971%;left:-695.6522%;top:-4304.1667%"></span></div></div></div>
@@ -840,7 +973,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>20 minučių</b><span>Anksčiau užtrukdavo visą dieną.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="06" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="06" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-file"/></svg></span><h3>Sutartys ir dokumentai</h3><p>Užpildo sutartis ir audito dokumentus iš Tavo duomenų. Tau lieka patikrinti.</p></div>
           <div class="wc-img wa" data-wa="06" role="img" aria-label="Užpildytas audito dokumentas: įmonė, darbai, atsakingas asmuo ir standartas"><img class="wa-b" src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async"><div class="ly" style="left:65.4179%;top:9.9462%;width:23.9193%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async" style="width:418.0723%;left:0.0%;top:-1496.0%"></span></div><div class="ly" style="left:37.3199%;top:27.1505%;width:25.9366%;height:3.7634%"><span class="lc"><img src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async" style="width:385.5556%;left:-94.4444%;top:-2671.4286%"></span></div><i class="br" style="left:37.464%;top:32.2581%;width:51.585%;height:0.2688%;background:rgba(217,119,87,0.5)"></i><div class="ly" style="left:37.3199%;top:36.6935%;width:29.1066%;height:3.2258%"><span class="lc"><img src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async" style="width:343.5644%;left:-175.2475%;top:-3116.6667%"></span></div><i class="br" style="left:37.464%;top:41.9355%;width:51.585%;height:0.2688%;background:rgba(217,119,87,0.5)"></i><div class="ly" style="left:37.3199%;top:46.371%;width:17.8674%;height:3.2258%"><span class="lc"><img src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async" style="width:559.6774%;left:-451.6129%;top:-3116.6667%"></span></div><i class="br" style="left:37.464%;top:51.6129%;width:51.585%;height:0.2688%;background:rgba(217,119,87,0.5)"></i><div class="ly" style="left:37.3199%;top:56.1828%;width:27.8098%;height:3.0914%"><span class="lc"><img src="/img/281ea89380.webp" width="694" height="825" alt="" loading="lazy" decoding="async" style="width:359.5855%;left:0.0%;top:-3486.9565%"></span></div><i class="br" style="left:37.464%;top:61.2903%;width:51.585%;height:0.2688%;background:rgba(217,119,87,0.5)"></i><i class="br" style="left:10.951%;top:69.3548%;width:75.5043%;height:1.6129%;background:rgba(255,255,255,0.07);border-radius:calc(3*var(--u))"></i><i class="br" style="left:10.951%;top:73.9247%;width:69.1643%;height:1.6129%;background:rgba(255,255,255,0.07);border-radius:calc(3*var(--u))"></i><i class="br" style="left:10.951%;top:78.4946%;width:78.098%;height:1.6129%;background:rgba(255,255,255,0.07);border-radius:calc(3*var(--u))"></i><i class="br" style="left:10.951%;top:83.0645%;width:57.0605%;height:1.6129%;background:rgba(255,255,255,0.07);border-radius:calc(3*var(--u))"></i><i class="br" style="left:10.951%;top:87.6344%;width:72.0461%;height:1.6129%;background:rgba(255,255,255,0.07);border-radius:calc(3*var(--u))"></i></div>
@@ -848,7 +981,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>10 minučių</b><span>Vietoj 3 dienų darbo.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="07" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="07" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-users"/></svg></span><h3>Darbuotojų atranka</h3><p>Atrenka tinkamus kandidatus iš anketų ir suplanuoja pokalbius.</p></div>
           <div class="wc-img wa" data-wa="07" role="img" aria-label="Kandidatų suvirintojų sąrašas su patirtimi ir atrankos būsenomis"><img class="wa-b" src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async"><div class="ly" style="left:4.8991%;top:18.6828%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-821.978%"></span><div class="ly" style="left:80.8307%;top:7.6923%;width:19.1693%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:578.3333%;left:0.0%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:33.7366%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-926.3736%"></span><div class="ly" style="left:76.6773%;top:7.6923%;width:23.3227%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:475.3425%;left:-84.9315%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:48.7903%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1030.7692%"></span><div class="ly" style="left:80.8307%;top:7.6923%;width:19.1693%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:578.3333%;left:-228.3333%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:63.8441%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1135.1648%"></span><div class="ly" style="left:69.3291%;top:7.6923%;width:30.6709%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:361.4583%;left:-207.2917%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:78.8978%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1239.5604%"></span><div class="ly" style="left:80.8307%;top:7.6923%;width:19.1693%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/e933aba07a.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:578.3333%;left:0.0%;top:-2554.0%"></span></div></div></div>
@@ -856,7 +989,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>Iki 80%</b><span>Atrankos rutinos perima AI.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="08" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="08" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-trend"/></svg></span><h3>Projektų pelningumas</h3><p>Seka kiekvieno projekto pelningumą ir įspėja apie vėluojančius mokėjimus.</p></div>
           <div class="wc-img wa" data-wa="08" role="img" aria-label="Spalio suvestinė: keturių objektų pelningumas pagal planą ir vėluojantys mokėjimai"><img class="wa-b" src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async"><div class="ly" style="left:78.6744%;top:17.8763%;width:16.1383%;height:3.4946%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:619.6429%;left:-477.6786%;top:-3103.8462%"></span></div><i class="br" style="left:5.1873%;top:23.9247%;width:75.2161%;height:1.3441%;background:rgba(217,119,87,0.9);border-radius:calc(3*var(--u))"></i><div class="ly" style="left:77.0893%;top:31.8548%;width:17.5793%;height:3.629%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:568.8525%;left:-231.9672%;top:-2988.8889%"></span></div><i class="br" style="left:5.1873%;top:37.9032%;width:56.4841%;height:1.3441%;background:rgba(255,255,255,0.3);border-radius:calc(3*var(--u))"></i><div class="ly" style="left:77.0893%;top:45.8333%;width:17.5793%;height:3.629%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:568.8525%;left:-335.2459%;top:-2988.8889%"></span></div><i class="br" style="left:5.1873%;top:51.8817%;width:44.9568%;height:1.3441%;background:rgba(255,255,255,0.3);border-radius:calc(3*var(--u))"></i><div class="ly" style="left:73.9193%;top:59.2742%;width:20.8934%;height:4.0323%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:478.6207%;left:-92.4138%;top:-2690.0%"></span></div><i class="br" style="left:5.1873%;top:65.8602%;width:16.1383%;height:1.3441%;background:rgba(255,255,255,0.3);border-radius:calc(3*var(--u))"></i><div class="ly" style="left:4.8991%;top:78.3602%;width:90.2017%;height:7.3925%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1360.0%"></span><div class="ly" style="left:79.2332%;top:-23.6364%;width:20.7668%;height:90.9091%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/a155522954.webp" width="694" height="857" alt="" loading="lazy" decoding="async" style="width:533.8462%;left:0.0%;top:-1614.0%"></span></div></div></div>
@@ -864,7 +997,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>Kas rytą 8:00</b><span>Suvestinė jau laukia Tavęs.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="09" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="09" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-audio"/></svg></span><h3>Pardavimų pokalbių analizė</h3><p>Įvertina kiekvieną susitikimą ir parodo, kodėl klientas pirko arba atsisakė.</p></div>
           <div class="wc-img wa" data-wa="09" role="img" aria-label="Susitikimo įvertinimas: pardavimo kokybės balas 5,2 iš 6, prieštaravimai ir kitas žingsnis"><img class="wa-b" src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async"><div class="ly" style="left:78.3862%;top:5.2419%;width:16.7147%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:598.2759%;left:0.0%;top:-2124.0%"></span></div><div class="ly" style="left:5.1873%;top:17.4731%;width:23.0548%;height:11.0215%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:433.75%;left:0.0%;top:-912.1951%"></span></div><div class="ly" style="left:5.0432%;top:32.2581%;width:46.5418%;height:3.3602%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:214.8607%;left:-89.4737%;top:-4248.0%"></span></div><div class="ly" style="left:4.8991%;top:40.9946%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1573.5849%"></span><div class="ly" style="left:96.9649%;top:0.0%;width:2.7157%;height:43.3962%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:4082.3529%;left:-629.4118%;top:-4852.1739%"></span></div></div><div class="ly" style="left:4.8991%;top:51.2097%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1681.1321%"></span><div class="ly" style="left:83.2268%;top:0.0%;width:16.4537%;height:45.283%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:673.7864%;left:0.0%;top:-4650.0%"></span></div></div><div class="ly" style="left:4.8991%;top:61.4247%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1788.6792%"></span><div class="ly" style="left:97.7636%;top:0.0%;width:1.7572%;height:43.3962%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:6309.0909%;left:-1163.6364%;top:-4852.1739%"></span></div></div><div class="ly" style="left:4.8991%;top:71.6398%;width:90.2017%;height:7.1237%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1896.2264%"></span><div class="ly" style="left:73.4824%;top:0.0%;width:26.3578%;height:54.717%"><span class="lc"><img src="/img/88667524e6.webp" width="694" height="1140" alt="" loading="lazy" decoding="async" style="width:420.6061%;left:-72.7273%;top:-3662.069%"></span></div></div></div>
@@ -872,7 +1005,7 @@ ul,ol{list-style:none}
           <div class="wc-res"><b>+30%</b><span>Daugiau pokalbių baigiasi sandoriu.</span></div>
         </div>
       </article>
-      <article class="car-slide work-card" data-i="10" aria-roledescription="skaidrė">
+      <article class="car-slide work-card gl" data-i="10" aria-roledescription="skaidrė">
         <div class="wc">
           <div class="wc-txt"><span class="wc-ico"><svg aria-hidden="true"><use href="#i-w-landmark"/></svg></span><h3>Viešieji pirkimai</h3><p>Stebi naujus konkursus, išanalizuoja jų sąlygas ir parengia pasiūlymo dokumentus.</p></div>
           <div class="wc-img wa" data-wa="10" role="img" aria-label="Nauji viešieji pirkimai: tinka 3 iš 41, konkursai su terminais ir būsenomis Patvirtinti, Ruošiama, Tinka ir Netinka"><img class="wa-b" src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async"><div class="ly" style="left:70.8934%;top:5.2419%;width:24.2075%;height:6.7204%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:413.0952%;left:0.0%;top:-2446.0%"></span></div><div class="ly" style="left:4.8991%;top:18.6828%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-821.978%"></span><div class="ly" style="left:72.8435%;top:7.6923%;width:27.1565%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:408.2353%;left:-101.1765%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:33.7366%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-926.3736%"></span><div class="ly" style="left:76.9968%;top:7.6923%;width:23.0032%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:481.9444%;left:-240.2778%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:48.7903%;width:90.2017%;height:12.2312%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1030.7692%"></span><div class="ly" style="left:84.6645%;top:7.6923%;width:15.3355%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:722.9167%;left:-514.5833%;top:-2446.0%"></span></div></div><div class="ly" style="left:4.8991%;top:63.8441%;width:90.2017%;height:12.2312%;opacity:0.5"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1135.1648%"></span><div class="ly" style="left:80.5112%;top:7.6923%;width:19.4888%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:568.8525%;left:0.0%;top:-2554.0%"></span></div></div><div class="ly" style="left:4.8991%;top:78.8978%;width:90.2017%;height:12.2312%;opacity:0.5"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:110.8626%;left:0.0%;top:-1239.5604%"></span><div class="ly" style="left:80.5112%;top:7.6923%;width:19.4888%;height:54.9451%;transform-origin:50.0% 50.0%"><span class="lc"><img src="/img/b77c6369e2.webp" width="694" height="1327" alt="" loading="lazy" decoding="async" style="width:568.8525%;left:-103.2787%;top:-2554.0%"></span></div></div></div>
@@ -882,10 +1015,13 @@ ul,ol{list-style:none}
       </article>
     </div>
   </div>
-  <div class="work-arrows-m"><div class="arrows" role="group" aria-label="Darbų kortelių naršymas">
-      <button class="arr js-prev" type="button" aria-label="Ankstesnė kortelė"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 16L3 10L9 4"/></svg></button>
-      <button class="arr js-next" type="button" aria-label="Kita kortelė"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 16L17 10L11 4"/></svg></button>
-  </div></div>
+  <div class="work-ctl">
+    <div class="work-line" aria-hidden="true"><i></i></div>
+    <div class="arrows" role="group" aria-label="Darbų kortelių naršymas">
+      <button class="arr js-prev" type="button" aria-label="Ankstesnė kortelė"><svg viewBox="0 0 7 13" aria-hidden="true"><path d="M6.5 .5L.5 6.5L6.5 12.5"/></svg></button>
+      <button class="arr js-next" type="button" aria-label="Kita kortelė"><svg viewBox="0 0 7 13" aria-hidden="true"><path d="M.5 .5L6.5 6.5L.5 12.5"/></svg></button>
+    </div>
+  </div>
 </section>
 
 <section class="cmp" id="palyginimas" aria-labelledby="cmpH2">
@@ -917,106 +1053,105 @@ ul,ol{list-style:none}
 </section>
 
 <section class="rev" id="atsiliepimai" aria-labelledby="revH2">
-  <div class="car-head">
-    <h2 id="revH2">Ką įmonės pasiekia su mūsų mokymais?</h2>
-    <div class="arrows" role="group" aria-label="Atsiliepimų naršymas">
-      <button class="arr js-prev" type="button" aria-label="Ankstesnis atsiliepimas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 16L3 10L9 4"/></svg></button>
-      <button class="arr js-next" type="button" aria-label="Kitas atsiliepimas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 16L17 10L11 4"/></svg></button>
-    </div>
-  </div>
-  <div class="car-vp" data-car="rev" tabindex="0" role="region" aria-roledescription="karuselė" aria-label="Vaizdo atsiliepimai">
-    <div class="car-track">
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
+  <div class="gw gw-rev" aria-hidden="true"><i class="st st-rev"></i></div><div class="gw gw-m gw-rev" aria-hidden="true"><i class="st st-rev-m"></i></div>
+  <h2 id="revH2">Ką įmonės pasiekia<br class="m-only"> su mūsų mokymais?</h2>
+  <div class="rg" id="revG">
+    <div class="rg-a">
+      <div class="rev-card gl rev-peek pk-l" aria-hidden="true">
+        <div class="vid"><img src="/img/ats-romas.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span></div>
+      </div>
+      <article class="rev-card gl">
         <button class="vid" type="button" data-video="/atsiliepimu-video/zygimantas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Žygimantas Stirbys">
-          <img src="/img/0053879774.webp" width="774" height="774" alt="Žygimantas Stirbys, Interjero baldai savininkas" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <img src="/img/ats-zygimantas.webp" width="680" height="680" alt="Žygimantas Stirbys, Interjero baldai savininkas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Žygimantas Stirbys</b><i>Interjero baldai savininkas.</i></span>
         </button>
-        <h3>Žygimantas Stirbys</h3>
-        <p>Interjero baldai savininkas.</p>
       </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
+      <article class="rev-card gl">
         <button class="vid" type="button" data-video="/atsiliepimu-video/egle.mp4" aria-label="Paleisti vaizdo atsiliepimą: Eglė Remeikytė">
-          <img src="/img/6b00f0daa4.webp" width="774" height="774" alt="Eglė Remeikytė, IS Servisas marketingo vadovė" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <img src="/img/ats-egle.webp" width="680" height="680" alt="Eglė Remeikytė, IS Servisas marketingo vadovė" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Eglė Remeikytė</b><i>IS Servisas marketingo vadovė.</i></span>
         </button>
-        <h3>Eglė Remeikytė</h3>
-        <p>IS Servisas marketingo vadovė.</p>
       </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
+      <article class="rev-card gl">
         <button class="vid" type="button" data-video="/atsiliepimu-video/tadas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Tadas Meiliūnas">
-          <img src="/img/5ea82250f8.webp" width="774" height="774" alt="Tadas Meiliūnas, Meiliūnas įkūrėjas" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <img src="/img/ats-tadas.webp" width="680" height="680" alt="Tadas Meiliūnas, Meiliūnas įkūrėjas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Tadas Meiliūnas</b><i>Meiliūnas įkūrėjas.</i></span>
         </button>
-        <h3>Tadas Meiliūnas</h3>
-        <p>Meiliūnas įkūrėjas.</p>
       </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/linas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Linas Mockus">
-          <img src="/img/27fe723db6.webp" width="774" height="774" alt="Linas Mockus, Forgedot vadovas" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-        </button>
-        <h3>Linas Mockus</h3>
-        <p>Forgedot vadovas.</p>
-      </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/deividas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Deividas Mikužis">
-          <img src="/img/d858cbb486.webp" width="774" height="774" alt="Deividas Mikužis, Eldeko vadovas" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-        </button>
-        <h3>Deividas Mikužis</h3>
-        <p>Eldeko vadovas.</p>
-      </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/dovydas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Dovydas Mikužis">
-          <img src="/img/7869e37264.webp" width="774" height="774" alt="Dovydas Mikužis, statybos direktorius" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-        </button>
-        <h3>Dovydas Mikužis</h3>
-        <p>Statybos direktorius.</p>
-      </article>
-      <article class="car-slide rev-card" aria-roledescription="skaidrė">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/paulius.mp4" aria-label="Paleisti vaizdo atsiliepimą: Paulius Medelinskas">
-          <img src="/img/2a7f7aa4dc.webp" width="774" height="774" alt="Paulius Medelinskas, pardavimų vadovas" loading="lazy" decoding="async">
-          <span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-        </button>
-        <h3>Paulius Medelinskas</h3>
-        <p>Pardavimų vadovas.</p>
-      </article>
+      <div class="rev-card gl rev-peek pk-r" aria-hidden="true">
+        <div class="vid"><img src="/img/ats-marius.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span><span class="vid-t"><b>Marius Kanevičius</b><i>Eldeko verslo plėtros v…</i></span></div>
+      </div>
     </div>
-  </div>
-  <div class="rev-arrows-m"><div class="arrows" role="group" aria-label="Atsiliepimų naršymas">
-      <button class="arr js-prev" type="button" aria-label="Ankstesnis atsiliepimas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 16L3 10L9 4"/></svg></button>
-      <button class="arr js-next" type="button" aria-label="Kitas atsiliepimas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 16L17 10L11 4"/></svg></button>
-  </div></div>
+    <div class="rg-b" id="revB"><div class="rg-b-in">
+      <div class="rev-card gl rev-peek pk-l" aria-hidden="true">
+        <div class="vid"><img src="/img/ats-linas-f.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span></div>
+      </div>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/linas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Linas Mockus">
+          <img src="/img/ats-linas.webp" width="680" height="680" alt="Linas Mockus, Forgedot vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Linas Mockus</b><i>Forgedot vadovas.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/deividas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Deividas Mikužis">
+          <img src="/img/ats-deividas.webp" width="680" height="680" alt="Deividas Mikužis, Eldeko vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Deividas Mikužis</b><i>Eldeko vadovas.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/paulius.mp4" aria-label="Paleisti vaizdo atsiliepimą: Paulius Medelinskas">
+          <img src="/img/ats-paulius.webp" width="680" height="680" alt="Paulius Medelinskas, pardavimų vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Paulius Medelinskas</b><i>Pardavimų vadovas.</i></span>
+        </button>
+      </article>
+      <div class="rev-card gl rev-peek pk-r" aria-hidden="true">
+        <div class="vid"><img src="/img/ats-eimantas.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span><span class="vid-t"><b>Eimantas Končius</b><i>Statybos direktorius.</i></span></div>
+      </div>
+    </div></div>
+    <div class="rg-sh" aria-hidden="true"></div>
+    <button class="rg-pill" type="button" aria-expanded="false" aria-controls="revB">
+      <svg viewBox="0 0 320 164" aria-hidden="true"><defs><linearGradient id="pl-f" x1="0" y1="18" x2="0" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#4C433C"/><stop offset=".42" stop-color="#37312C"/><stop offset="1" stop-color="#2A2623"/></linearGradient><linearGradient id="pl-s" x1="0" y1="18" x2="0" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient></defs><path d="M24 61.5C24 50.4543 32.9543 41.5 44 41.5H99.3006C104.454 41.5 109.031 38.2101 110.674 33.3261C112.789 27.0394 117.57 22.0061 123.74 19.571C129.91 17.136 136.84 17.5474 142.678 20.6952C144.752 21.8132 147.248 21.8132 149.322 20.6952C155.987 17.1016 164.013 17.1016 170.678 20.6952C172.752 21.8132 175.248 21.8132 177.322 20.6952C183.16 17.5474 190.09 17.136 196.26 19.571C202.43 22.0061 207.211 27.0394 209.326 33.3261C210.969 38.2101 215.546 41.5 220.699 41.5H276C287.046 41.5 296 50.4543 296 61.5V107.5C296 118.546 287.046 127.5 276 127.5H44C32.9543 127.5 24 118.546 24 107.5V61.5Z" fill="url(#pl-f)" stroke="url(#pl-s)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))"/></svg>
+      <img class="rg-f" src="/img/pil-linas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-deividas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-paulius.webp" width="108" height="108" alt="" loading="lazy" decoding="async">
+      <span class="rg-p1">100+ darbuotojų praėjo mokymus</span><span class="rg-p0" aria-hidden="true"></span><span class="rg-p2">Žiūrėti daugiau<i aria-hidden="true"></i></span>
+    </button>
+  </div><!--/rg-->
 </section>
 
-<section class="team" id="komanda" aria-label="Komanda">
+<section class="team" id="komanda" aria-labelledby="teamH2">
+  <div class="gw gw-team" aria-hidden="true"><i class="st st-team"></i></div><div class="gw gw-m gw-team" aria-hidden="true"><i class="st st-team-m"></i></div>
   <div class="wrap">
     <div class="team-in">
+      <h2 class="team-h team-h--m" id="teamH2">Mokom to, ką patys<br> padarėm versle.</h2>
       <ul class="team-people">
-        <li class="tm tm--r tm--a"><div class="tm-txt"><b>Antanas Sitnikas</b><span>Bendraįkūrėjas</span></div><div class="tm-body"><img src="/img/7c2b93d278.webp" width="272" height="245" alt="Antanas Sitnikas" loading="lazy" decoding="async"></div><div class="tm-frame" aria-hidden="true"></div><div class="tm-head" aria-hidden="true"><img src="/img/7c2b93d278.webp" width="272" height="245" alt="" loading="lazy" decoding="async"></div></li>
-        <li class="tm tm--l tm--d"><div class="tm-txt"><b>Deividas Koncius</b><span>Mokymai ir diegimas</span></div><div class="tm-body"><img src="/img/ac87f3941a.webp" width="272" height="245" alt="Deividas Koncius" loading="lazy" decoding="async"></div><div class="tm-frame" aria-hidden="true"></div><div class="tm-head" aria-hidden="true"><img src="/img/ac87f3941a.webp" width="272" height="245" alt="" loading="lazy" decoding="async"></div></li>
-        <li class="tm tm--r tm--n"><div class="tm-txt"><b>Nojus Bakanas</b><span>Bendraįkūrėjas</span></div><div class="tm-body"><img src="/img/70aa785542.webp" width="272" height="245" alt="Nojus Bakanas" loading="lazy" decoding="async"></div><div class="tm-frame" aria-hidden="true"></div><div class="tm-head" aria-hidden="true"><img src="/img/70aa785542.webp" width="272" height="245" alt="" loading="lazy" decoding="async"></div></li>
-        <li class="tm tm--l tm--k"><div class="tm-txt"><b>Lukas Cimalonskas</b><span>Pirmas pokalbis ir palyda</span></div><div class="tm-body"><img src="/img/1811fdac2d.webp" width="272" height="245" alt="Lukas Cimalonskas" loading="lazy" decoding="async"></div><div class="tm-frame" aria-hidden="true"></div><div class="tm-head" aria-hidden="true"><img src="/img/1811fdac2d.webp" width="272" height="245" alt="" loading="lazy" decoding="async"></div></li>
+        <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-antanas.webp" width="600" height="700" alt="Antanas Sitnikas" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-antanas.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Antanas Sitnikas</b><span>Bendraįkūrėjas</span></li>
+        <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-agnius.webp" width="600" height="700" alt="Agnius Narkevičius" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-agnius.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Agnius Narkevičius</b><span>AI&nbsp;diegimai ir&nbsp;mokymai</span></li>
+        <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-lukas.webp" width="600" height="700" alt="Lukas Cimalonskas" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-lukas.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Lukas Cimalonskas</b><span>Pirmas pokalbis ir&nbsp;palyda</span></li>
+        <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-nojus.webp" width="600" height="700" alt="Nojus Bakanas" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-nojus.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Nojus Bakanas</b><span>Bendraįkūrėjas</span></li>
       </ul>
-      <div class="team-story">
-        <h2>Mokom to, ką patys padarėm versle.</h2>
+      <div class="team-story gl"><div class="team-gi gi">
+        <div class="team-grid" aria-hidden="true"></div>
+        <p class="team-h team-h--d" aria-hidden="true">Mokom to, ką patys<br> padarėm versle.</p>
         <div class="team-copy">
-          <p>Vienas iš mūsų valdė statybų įmonės kasdienę veiklą, todėl žinom, kaip įmonė dirba iš vidaus ir kur dingsta vadovo laikas.</p>
-          <p>Įkūrėm ir pardavėm WhiteBridge AI, užauginom Sintra AI nuo $0 iki $12M metinių pajamų per 12 mėnesių. Dešimtmetį vedėm mokymus, o mūsų AI paskaitas išklausė 6&nbsp;000+ žmonių.</p>
-          <p>Statybų ir pramonės įmonėse mūsų AI darbuotojai jau atlaisvina vadovams po <span class="nw">3-4</span> valandas per dieną, o vienai jų tarp senų kontaktų rado €200&nbsp;000 sandorį.</p>
-          <p>Visą šią patirtį sudėjom į paprasčiausią formą: dirbtuvių programą, kurioje su mūsų sistema išmoksti kurti AI darbuotojus. Esam tokie tikri rezultatu, kad duodam 100% pinigų grąžinimo garantiją.</p>
+          <p>Įkūrėm ir pardavėm WhiteBridge AI, užauginom Sintra AI nuo <span class="nw"><img class="ic" src="/img/ik-pinigai.webp" width="114" height="112" alt="" loading="lazy" decoding="async">$0</span> iki $12M metinių pajamų per&nbsp;12&nbsp;mėnesių. Dešimtmetį vedėm mokymus, o&nbsp;mūsų AI paskaitas išklausė <span class="nw"><span class="fc" aria-hidden="true"><img src="/img/veidas-1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="/img/veidas-2.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><img src="/img/veidas-3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span>6&nbsp;000+ žmonių.</span></p>
+          <p>Statybų ir pramonės įmonėse mūsų AI darbuotojai jau atlaisvina vadovams po <span class="nw"><img class="ic ic-t" src="/img/ik-laikas.webp" width="115" height="112" alt="" loading="lazy" decoding="async">3-4</span> valandas per&nbsp;dieną, o&nbsp;vienai jų tarp senų kontaktų rado <span class="ul">€200&nbsp;000 sandorį.<svg viewBox="0 0 181.1 8.97" preserveAspectRatio="none" aria-hidden="true"><path d="M0.550107 1.81057C0.594585 1.81951 0.639064 1.82845 0.980739 1.81001C1.32242 1.79156 1.95994 1.74545 21.3117 1.39238C40.6635 1.03931 78.7102 0.380678 109.348 0.590337C139.986 0.799996 162.061 1.89791 173.183 2.46797C184.305 3.03803 183.804 3.04697 164.966 3.61199C146.127 4.17701 108.967 5.29784 89.5286 5.911C70.0907 6.52416 69.5018 6.5957 69.4806 6.64596C69.3431 6.97209 72.1665 6.6677 76.2898 6.60441C86.7128 6.44442 88.6674 7.14787 89.2537 7.37711C89.4682 7.46096 88.9194 7.74048 88.9252 7.89099C88.9309 8.04151 89.3558 8.12143 90.2801 8.16693C91.2043 8.21243 92.6151 8.22109 94.473 8.41885" fill="none" stroke="#A9A8A8" stroke-width="1.1" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+          <p>Visą šią patirtį sudėjom į&nbsp;paprasčiausią formą: dirbtuvių programą, kurioje su&nbsp;mūsų sistema išmoksti kurti AI&nbsp;darbuotojus. Esam tokie tikri rezultatu, kad duodam 100% pinigų grąžinimo&nbsp;garantiją.</p>
         </div>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
 
 <section class="pok" id="pokalbis" aria-labelledby="pokH2">
-  <div class="pok-glow" aria-hidden="true"></div>
+  <div class="gw gw-pok" aria-hidden="true"></div><div class="gw gw-m gw-pok" aria-hidden="true"></div>
   <div class="wrap pok-wrap">
     <h2 id="pokH2">Pažiūrėkim, kokie 3 AI darbuotojai<br class="br-lg"> greičiausiai atsipirktų Tavo versle.</h2>
-    <div class="pok-card" id="pokalbis-forma">
+    <div class="pok-card gl" id="pokalbis-forma"><div class="pok-in gi">
       <div class="pok-form">
         <h3>Užpildyk formą</h3>
         <div class="form-msg" id="formMsg" role="status">Gavome tavo kontaktus. Susisieksim per vieną darbo dieną ir sutarsim laiką.</div>
@@ -1041,21 +1176,22 @@ ul,ol{list-style:none}
       <aside class="pok-side" aria-labelledby="pokSideH">
         <h3 id="pokSideH">Ką išsineši iš 1 valandos:</h3>
         <ul class="pok-list">
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><div><b>Rankinio darbo kaina</b><span>Kiek valandų ir eurų kas mėnesį atima pasiūlymai, sąskaitos ar užklausos</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><div><b>Nuo ko pradėti</b><span>Kurį iš 3 AI darbuotojų paleisti pirmą, kad pinigai grįžtų kuo greičiau</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><div><b>Daugiau klientų su ta pačia komanda</b><span>Kur greitesnis atsakymas laimėtų tuos, kuriuos dabar atiduodi konkurentams</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><div><b>Pavyzdys iš Tavo sektoriaus</b><span>Kaip panaši įmonė jau perdavė darbą AI ir ką tai pakeitė</span></div></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><div><b>Planas pirmoms 2 dienoms</b><span>Lieka Tau, net jei nedirbsim kartu</span></div></li>
+          <li><i class="tk" aria-hidden="true"></i><div><b>Rankinio darbo kaina</b><span>Kiek valandų ir eurų kas mėnesį atima pasiūlymai, sąskaitos ar užklausos</span></div></li>
+          <li><i class="tk" aria-hidden="true"></i><div><b>Nuo ko pradėti</b><span>Kurį iš 3 AI darbuotojų paleisti pirmą, kad pinigai grįžtų kuo greičiau</span></div></li>
+          <li><i class="tk" aria-hidden="true"></i><div><b>Daugiau klientų su&nbsp;ta&nbsp;pačia komanda</b><span>Kur greitesnis atsakymas laimėtų tuos, kuriuos dabar atiduodi konkurentams</span></div></li>
+          <li><i class="tk" aria-hidden="true"></i><div><b>Pavyzdys iš Tavo sektoriaus</b><span>Kaip panaši įmonė jau perdavė darbą AI ir ką tai pakeitė</span></div></li>
+          <li><i class="tk" aria-hidden="true"></i><div><b>Planas pirmoms 2 dienoms</b><span>Lieka Tau, net jei nedirbsim kartu</span></div></li>
         </ul>
         <p class="pok-contact"><a class="tel" href="tel:+37060304727">+370 603 04727</a><i aria-hidden="true">·</i><a class="mail" href="mailto:info@krei.lt">info@krei.lt</a></p>
       </aside>
-    </div>
+    </div></div>
   </div>
 </section>
 
 <section class="duk" id="duk" aria-labelledby="dukH2">
+  <div class="gw gw-duk" aria-hidden="true"><i class="st st-duk"></i></div><div class="gw gw-m gw-duk" aria-hidden="true"><i class="st st-duk-m"></i></div>
   <div class="wrap duk-wrap">
-    <h2 id="dukH2">Dažniausiai<br class="m-only"> užduodami klausimai.</h2>
+    <div class="duk-fr"><h2 id="dukH2">Dažniausiai<br class="m-only"> užduodami klausimai.</h2>
     <div class="dq-list">
       <div class="dq is-open">
         <h3><button class="dq-q" type="button" id="dq-q1" aria-expanded="true" aria-controls="dq-a1"><span>Kiek tai kainuoja?</span><i class="dq-i" aria-hidden="true"></i></button></h3>
@@ -1089,6 +1225,7 @@ ul,ol{list-style:none}
         <h3><button class="dq-q" type="button" id="dq-q8" aria-expanded="false" aria-controls="dq-a8"><span>Kas su mūsų duomenų saugumu?</span><i class="dq-i" aria-hidden="true"></i></button></h3>
         <div class="dq-a" id="dq-a8" role="region" aria-labelledby="dq-q8"><div class="dq-a-in"><p>Sistemos veikia Tavo aplinkoje, duomenys <b>niekada nenaudojami modelių apmokymui</b>, DPA prieš pradedant. Saugumo ribas sutariame raštu dar prieš pirmą sesiją.</p></div></div>
       </div>
+    </div>
     </div>
     <p class="duk-more">Neradai savo klausimo?</p>
     <p class="duk-sub">Atsakysim per nemokamą pokalbį.</p>
@@ -1173,7 +1310,7 @@ function listen(mq,fn){ if(mq.addEventListener) mq.addEventListener('change',fn)
 function makeCar(vp){
   var sec=vp.closest('section'), track=vp.querySelector('.car-track');
   var prevs=[].slice.call(sec.querySelectorAll('.js-prev')), nexts=[].slice.call(sec.querySelectorAll('.js-next'));
-  var emb=null, raf=0, isWork=vp.getAttribute('data-car')==='work';
+  var emb=null, raf=0, isWork=vp.getAttribute('data-car')==='work', bar=sec.querySelector('.work-line i');
   function step(){ var c=track.children; return c.length>1 ? c[1].offsetLeft-c[0].offsetLeft : c[0].offsetWidth; }
   function go(dir){
     if(emb){ if(dir<0) emb.scrollPrev(); else emb.scrollNext(); return; }
@@ -1182,7 +1319,7 @@ function makeCar(vp){
   function upd(){
     raf=0;
     var off=false;
-    if(!emb){ var max=vp.scrollWidth-vp.clientWidth; prevs.forEach(function(b){ b.disabled=vp.scrollLeft<=2; }); nexts.forEach(function(b){ b.disabled=vp.scrollLeft>=max-2; }); return; }
+    if(!emb){ var max=vp.scrollWidth-vp.clientWidth; if(bar){ var fr=vp.clientWidth/vp.scrollWidth, w=Math.max(.125,fr>0.6?fr:0), p=max>0?Math.min(1,Math.max(0,vp.scrollLeft/max)):0; bar.style.width=(w*100)+'%'; bar.style.transform='translateX('+(p*(1-w)/w*100)+'%)'; } prevs.forEach(function(b){ b.disabled=vp.scrollLeft<=2; }); nexts.forEach(function(b){ b.disabled=vp.scrollLeft>=max-2; }); return; }
     prevs.concat(nexts).forEach(function(b){ b.disabled=off; });
   }
   function sched(){ if(!raf) raf=requestAnimationFrame(upd); }
@@ -1223,30 +1360,6 @@ function makeCar(vp){
 }
 [].slice.call(document.querySelectorAll('.car-vp[data-car]')).forEach(makeCar);
 
-/* Vaizdo atsiliepimai: bakstelėjus groja kvadratiniame lange su garsu ir natyviais valdikliais; vienu metu tik vienas */
-function trackVideo(id){
-  try{ if(typeof window.kreiTrack==='function') window.kreiTrack('ViewContent',{content_name:id,content_category:'testimonial',content_type:'video'}); }catch(e){}
-  try{ if(window.fbq) window.fbq('trackCustom','AtsiliepimasVideo',{content_name:id}); }catch(e){}
-}
-function pauseOthers(except){ [].slice.call(document.querySelectorAll('.rev video')).forEach(function(v){ if(v!==except&&!v.paused) v.pause(); }); }
-var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
-  es.forEach(function(en){ if(en.intersectionRatio<0.5){ var v=en.target.querySelector('video'); if(v&&!v.paused) v.pause(); } });
-},{threshold:[0,0.5,1]}):null;
-[].slice.call(document.querySelectorAll('.rev-card')).forEach(function(c){ if(io) io.observe(c); });
-document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('button.vid[data-video]'); if(!b) return;
-  var src=b.getAttribute('data-video'), img=b.querySelector('img'), m=src.match(/\/([a-z0-9-]+)\.mp4$/), id=m?m[1]:'';
-  var box=document.createElement('div'); box.className='vid is-playing';
-  var v=document.createElement('video');
-  v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='none'; v.controls=true;
-  v.setAttribute('aria-label',(b.getAttribute('aria-label')||'').replace('Paleisti ',''));
-  if(img) v.poster=img.currentSrc||img.src;
-  v.src=src; box.appendChild(v); b.parentNode.replaceChild(box,b);
-  var first=false;
-  v.addEventListener('play',function(){ pauseOthers(v); if(first) return; first=true; trackVideo(id); });
-  var p=v.play(); if(p&&p.catch) p.catch(function(){});
-});
-
 /* DUK akordeonas */
 [].slice.call(document.querySelectorAll('.dq-q')).forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -1260,6 +1373,51 @@ var lf=document.getElementById('leadForm');
 if(lf) lf.addEventListener('invalid',function(){ var g=lf.querySelector('.f-grid'); if(g) g.classList.add('tried'); },true);
 })();
 
+</script>
+<script id="revJs">
+(function(){
+'use strict';
+/* Vaizdo atsiliepimai (pradžia ir Ačiū): bakstelėjus groja kvadratiniame lange su garsu ir natyviais valdikliais; vienu metu tik vienas.
+   Vardas, pareigos, play ir patamsinimas per .4 s išnyksta (Figma 1895:1394). */
+function trackVideo(id){
+  try{ if(typeof window.kreiTrack==='function') window.kreiTrack('ViewContent',{content_name:id,content_category:'testimonial',content_type:'video'}); }catch(e){}
+  try{ if(window.fbq) window.fbq('trackCustom','AtsiliepimasVideo',{content_name:id}); }catch(e){}
+}
+function pauseOthers(except){ [].slice.call(document.querySelectorAll('.rev video')).forEach(function(v){ if(v!==except&&!v.paused) v.pause(); }); }
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.intersectionRatio<0.5){ var v=en.target.querySelector('video'); if(v&&!v.paused) v.pause(); } });
+},{threshold:[0,0.5,1]}):null;
+[].slice.call(document.querySelectorAll('.rev-card')).forEach(function(c){ if(io&&!c.classList.contains('rev-peek')) io.observe(c); });
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button.vid[data-video]'); if(!b) return;
+  var src=b.getAttribute('data-video'), img=b.querySelector('img'), m=src.match(/\/([a-z0-9-]+)\.mp4$/), id=m?m[1]:'';
+  var box=document.createElement('div'); box.className='vid is-playing';
+  var v=document.createElement('video');
+  v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='none'; v.controls=true;
+  v.setAttribute('aria-label',(b.getAttribute('aria-label')||'').replace('Paleisti ',''));
+  if(img) v.poster=img.currentSrc||img.src;
+  v.src=src; box.appendChild(v);
+  ['.vid-sh','.vid-play','.vid-t'].forEach(function(q){ var n=b.querySelector(q); if(n){ n.setAttribute('aria-hidden','true'); box.appendChild(n); } });
+  b.parentNode.replaceChild(box,b);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.classList.add('is-on'); }); });
+  var first=false;
+  v.addEventListener('play',function(){ pauseOthers(v); if(first) return; first=true; trackVideo(id); });
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+});
+/* Mobile: „Žiūrėti daugiau“ iš po trečios kortelės išskleidžia dar tris (Figma 1898:1511) */
+var rg=document.getElementById('revG'), more=rg&&rg.querySelector('.rg-b-in'), pill=rg&&rg.querySelector('.rg-pill');
+if(more&&pill){
+  var mq=window.matchMedia('(max-width:767px)');
+  var sync=function(){ if(mq.matches&&!rg.classList.contains('is-open')) more.setAttribute('inert',''); else more.removeAttribute('inert'); };
+  pill.addEventListener('click',function(e){
+    [].slice.call(more.querySelectorAll('img')).forEach(function(im){ im.loading='eager'; });
+    rg.classList.add('is-open'); pill.setAttribute('aria-expanded','true'); sync();
+    if(e.detail===0){ var f=more.querySelector('button.vid'); if(f) setTimeout(function(){ f.focus({preventScroll:true}); },60); }
+  });
+  if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
+  sync();
+}
+})();
 </script>
 <script>
 /* 03a kortelių „vaizdas“ (Figma Motion, 8 s ratu, 0 s = statinis dizainas). Groja tik matomos kortelės (bendras laikrodis, kad
