@@ -179,7 +179,7 @@ Naudojimas:
   node skaityti.mjs pagalba               šis tekstas
 
 Parinktys: --failas <kelias> (vietinis duomenys.enc), --url <adresas>.
-Slaptažodis: aplinkos kintamasis KREI_KOMANDOS_SLAPTAZODIS (komandos slaptažodis iš Slack #general).
+Slaptažodis: aplinkos kintamasis KREI_KOMANDOS_SLAPTAZODIS (tas pats komandos slaptažodis kaip atmintinės; jei neturi, klausk Antano).
 Jo niekur nerašyk ir nerodyk. Klientų pavadinimų neminėk kitiems klientams ir viešuose tekstuose.
 Žmonėms skirta versija: ${WIKI_URL}
 `;
@@ -211,7 +211,7 @@ async function load() {
   const P = JSON.parse(raw);
   const pass = password();
   if (!pass) {
-    process.stderr.write('Nėra slaptažodžio. Įrašyk komandos slaptažodį į aplinkos kintamąjį KREI_KOMANDOS_SLAPTAZODIS (jį rasi Slack #general).\n');
+    process.stderr.write('Nėra slaptažodžio. Įrašyk komandos slaptažodį (tą patį kaip atmintinės; jei neturi, klausk Antano) į aplinkos kintamąjį KREI_KOMANDOS_SLAPTAZODIS.\n');
     process.exit(2);
   }
   const b64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
