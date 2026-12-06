@@ -160,8 +160,9 @@ ul,ol{list-style:none}
   .lg-row{position:absolute;left:calc(50% - 195px);top:0;display:flex;align-items:center;width:max-content;height:40px;transform:translateX(-547.8px);animation:lgA 18.18s linear infinite;will-change:transform}
   .lg-row+.lg-row{top:48px;transform:translateX(-1145.2px);animation-name:lgB;animation-duration:19.33s}
   .lg-row span{display:flex;align-items:center;justify-content:center;flex:none;height:40px;padding:0 18px}
-  .lg-mq:hover .lg-row,.lg-mq:active .lg-row,.lg-mq.is-off .lg-row{animation-play-state:paused}
+  .lg-mq.is-off .lg-row{animation-play-state:paused}
 }
+@media(max-width:767px) and (hover:hover) and (pointer:fine){.lg-mq:hover .lg-row{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.lg-row{animation:none!important}}
 
 /* ----- karuselė (03a): desktop = native scroll-snap, mobile = Embla loop ----- */
