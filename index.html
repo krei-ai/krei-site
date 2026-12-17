@@ -1487,8 +1487,10 @@ function arm(){
 if(document.readyState==='complete') arm(); else window.addEventListener('load',arm,{once:true});
 ['pointerenter','touchstart','focus'].forEach(function(t){ b.addEventListener(t,warm,{once:true,passive:true}); });
 b.addEventListener('click',function(e){
-  var src=pick(), id=b.getAttribute('data-vsl-id')||'vsl', img=b.querySelector('img');
-  var v=(pre&&pre.src===src)?pre.v:make(src); pre={src:src,v:v};
+  var id=b.getAttribute('data-vsl-id')||'vsl', img=b.querySelector('img');
+  /* Paruoštas video naudojamas visada, net jei naršyklės tinklo įvertis per tą laiką pasikeitė (4g -> 3g): kitaip vėl lauktume. */
+  if(!pre){ var s=pick(); pre={src:s,v:make(s)}; }
+  var v=pre.v;
   v.preload='auto';
   var box=document.createElement('div'); box.className='vsl-v';
   if(img) v.poster=img.currentSrc||img.src;
