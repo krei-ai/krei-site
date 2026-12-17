@@ -138,15 +138,16 @@ ul,ol{list-style:none}
 .vsl-v.is-on img,.vsl-v.is-on .vsl-play{opacity:0}
 .vsl video:fullscreen{object-fit:contain;border-radius:0}
 .vsl video:-webkit-full-screen{object-fit:contain;border-radius:0}
-@media(min-width:768px){.vsl+.logos{margin-top:64px}}
+@media(min-width:768px){.vsl+.logos{margin-top:max(36px,calc(56px - 1.96%))}}
 @media(max-width:767px){
   .vsl{--vr:20px;margin-top:28px}
   .vsl-play{width:52px;height:52px;margin:-26px 0 0 -26px}
   .vsl-play svg{left:16.5px;top:16.5px;width:19px;height:19px}
 }
 /* „Dirbome su“: desktop tinklelis 5x2 (Figma 974:5, 1000 px, mažesniuose ekranuose mažėja proporcingai), mobile dvi juostos slenka priešingomis kryptimis (987:5) */
+/* Nuo 2026-12-17 (Nojus) be užrašo „DIRBOME SU“ (tekstas lieka ekrano skaitytuvams per aria-labelledby). Tarpas video → logotipai akiai toks pat kaip ženkliukai → video: desktop 56, mobile 28. Logotipai stovi langelio (desktop 64 px ties 1000 px pločiu, mažėja kartu su tinkleliu) ar juostos (mobile 40 px) centre, todėl rėmelio tarpas mažesnis: desktop 56 - 1.96 % pločio (ne mažiau 36), mobile 18 */
 .logos{margin-top:44px;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.logos-h{font-weight:500;font-size:12px;line-height:normal;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.logos-h{display:none}
 .lg-grid{position:relative;width:100%}
 .lg-grid ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .lg-grid li{display:flex;align-items:center;justify-content:center;aspect-ratio:200/64;overflow:hidden}
@@ -177,8 +178,7 @@ ul,ol{list-style:none}
   .trust-t b{font-weight:600}
   .trust-t span{gap:3px;color:rgba(255,255,255,.64)}
   .trust-i:nth-child(2){order:1;grid-column:1/-1;justify-self:center}
-  .logos{margin-top:32px;gap:14px;width:auto;max-width:none;align-self:stretch;margin-inline:calc(-1*var(--pad))}
-  .logos-h{font-size:11px}
+  .logos{margin-top:18px;gap:14px;width:auto;max-width:none;align-self:stretch;margin-inline:calc(-1*var(--pad))}
   .lg-grid{display:none}
   .lg-mq{display:block;align-self:stretch;position:relative;height:88px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
   .lg-row{position:absolute;left:calc(50% - 195px);top:0;display:flex;align-items:center;width:max-content;height:40px;transform:translateX(-547.8px);animation:lgA 18.18s linear infinite;will-change:transform}
