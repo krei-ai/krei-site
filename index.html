@@ -1457,15 +1457,42 @@ if(more&&pill){
    Vienu metu groja tik vienas video: VSL sustabdo atsiliepimus, atsiliepimas sustabdo VSL. */
 var b=document.querySelector('button.vsl-b[data-vsl]'); if(!b) return;
 function track(name,params,opts){ try{ if(typeof window.kreiTrack==='function') window.kreiTrack(name,params,opts); }catch(e){} }
-b.addEventListener('click',function(e){
+function pick(){
   var c=navigator.connection, small=window.matchMedia&&window.matchMedia('(max-width:767px)').matches, slow=!!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')));
-  var src=b.getAttribute((small||slow)?'data-vsl-m':'data-vsl'), id=b.getAttribute('data-vsl-id')||'vsl', img=b.querySelector('img');
-  var box=document.createElement('div'); box.className='vsl-v';
+  return b.getAttribute((small||slow)?'data-vsl-m':'data-vsl');
+}
+function make(src){
   var v=document.createElement('video');
-  v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='auto'; v.controls=true;
+  v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='metadata'; v.controls=true;
   v.setAttribute('aria-label','Krei video');
+  v.src=src; return v;
+}
+/* Paruošimas iš anksto (2026-12-17, Nojus: pirmą kartą atėjus video krovėsi per ilgai). Įsikėlus puslapiui ir matant VSL, video elementas
+   (dar ne puslapyje, be garso) įsikelia pradžią: metaduomenis ~0,6 MB, todėl paspaudus groja iš karto. 2 baitų užklausa „pažadina“ CDN:
+   po kiekvieno paskelbimo ir retai žiūrimo video CDN serveryje nėra, pirmas žiūrovas laukdavo +1-2,5 s (tinka ir iOS, kuris pats iki
+   paspaudimo nieko nekrauna). Taupant duomenis ar esant 2g neruošiama. */
+var pre=null;
+function warm(){
+  if(pre) return;
+  var c=navigator.connection; if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))) return;
+  var src=pick(); pre={src:src,v:make(src)};
+  try{ fetch(src,{headers:{Range:'bytes=0-1'},cache:'no-store'}).catch(function(){}); }catch(x){}
+}
+function soon(){ if('requestIdleCallback' in window) requestIdleCallback(warm,{timeout:1500}); else setTimeout(warm,600); }
+function arm(){
+  if(!('IntersectionObserver' in window)) return soon();
+  var io=new IntersectionObserver(function(es){ if(es.some(function(en){ return en.isIntersecting; })){ io.disconnect(); soon(); } },{rootMargin:'300px 0px'});
+  io.observe(b);
+}
+if(document.readyState==='complete') arm(); else window.addEventListener('load',arm,{once:true});
+['pointerenter','touchstart','focus'].forEach(function(t){ b.addEventListener(t,warm,{once:true,passive:true}); });
+b.addEventListener('click',function(e){
+  var src=pick(), id=b.getAttribute('data-vsl-id')||'vsl', img=b.querySelector('img');
+  var v=(pre&&pre.src===src)?pre.v:make(src); pre={src:src,v:v};
+  v.preload='auto';
+  var box=document.createElement('div'); box.className='vsl-v';
   if(img) v.poster=img.currentSrc||img.src;
-  v.src=src; box.appendChild(v);
+  box.appendChild(v);
   ['picture','.vsl-play'].forEach(function(q){ var n=b.querySelector(q); if(n){ n.setAttribute('aria-hidden','true'); box.appendChild(n); } });
   b.parentNode.replaceChild(box,b);
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.classList.add('is-on'); }); });
