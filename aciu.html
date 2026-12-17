@@ -168,11 +168,15 @@ ul,ol{list-style:none}
   .hero h1{margin-top:14px;font-size:clamp(31px,9.7436vw,56px);letter-spacing:-.03em}
   .hero-sub{margin-top:13px;font-size:17px;max-width:480px;text-wrap:balance}
   .hero .cta{margin-top:20px;width:100%;max-width:560px}
-  .trust{margin-top:20px;flex-direction:column;align-items:flex-start;gap:13px;width:max-content;max-width:100%}
-  .trust-i{gap:12px}
-  .trust-i>img{width:40px;height:39.1px}
+  /* Ženkliukai mobile 2+1 kaip D4 (Figma 3176:2597, 2026-12-17): viršuje Trustpilot ir pagalba, apačioje centre garantija. 390+ px dydžiai kaip D4, 360-389 px mažėja tolygiai, kad eilutė tilptų */
+  .trust{margin-top:20px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(12px,calc(26.6667vw - 84px),20px);row-gap:clamp(14px,calc(6.6667vw - 10px),16px);width:100%;max-width:none}
+  .trust-i{gap:clamp(6px,calc(6.6667vw - 18px),8px)}
+  .trust-i>img{width:clamp(28px,calc(13.3333vw - 20px),32px);height:auto}
   .trust-t{align-items:flex-start}
-  .trust-i:nth-child(2){order:-1}
+  .trust-t b,.trust-t span{font-size:clamp(12px,calc(1.6667vw + 6px),12.5px);line-height:1.28;letter-spacing:0}
+  .trust-t b{font-weight:600}
+  .trust-t span{gap:3px;color:rgba(255,255,255,.64)}
+  .trust-i:nth-child(2){order:1;grid-column:1/-1;justify-self:center}
   .logos{margin-top:32px;gap:14px;width:auto;max-width:none;align-self:stretch;margin-inline:calc(-1*var(--pad))}
   .logos-h{font-size:11px}
   .lg-grid{display:none}
@@ -182,6 +186,7 @@ ul,ol{list-style:none}
   .lg-row span{display:flex;align-items:center;justify-content:center;flex:none;height:40px;padding:0 18px}
   .lg-mq.is-off .lg-row{animation-play-state:paused}
 }
+@media(max-width:359px){.trust{column-gap:calc(3.75vw - 1.5px);row-gap:14px}.trust-i{gap:calc(1.875vw - .75px)}.trust-i>img{width:calc(8.75vw - 3.5px)}.trust-t b,.trust-t span{font-size:calc(3.75vw - 1.5px)}}
 @media(max-width:767px) and (hover:hover) and (pointer:fine){.lg-mq:hover .lg-row{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.lg-row{animation:none!important}}
 
