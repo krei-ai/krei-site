@@ -124,6 +124,26 @@ ul,ol{list-style:none}
 .trust-t span{display:flex;align-items:center;gap:5px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
 .trust-t svg{width:6px;height:12px;flex:none}
 @media(min-width:768px) and (max-width:899px){.trust{gap:14px}.trust-t b,.trust-t span{font-size:13px;letter-spacing:0}}
+/* VSL (2026-12-17, Figma „Live V2 by Noah“ 3180:4156 desktop 880x495 r28, 3180:4161 mobile 350x197 r20): kadras 0:27 + play mygtukas, bakstelėjus groja su garsu */
+.vsl{--vr:28px;margin-top:56px;width:100%;max-width:880px}
+.vsl-b,.vsl-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--vr);overflow:hidden;background:#201e1b;isolation:isolate}
+.vsl img,.vsl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--vr)}
+.vsl-b::after,.vsl-v::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.vsl-play{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:linear-gradient(180deg,#f9d2b6,#e7986f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 8px 32px rgba(217,120,87,.35);transition:transform .2s ease;pointer-events:none}
+.vsl-play svg{position:absolute;left:23px;top:23px;width:26px;height:26px;fill:#141210}
+@media(hover:hover){.vsl-b:hover .vsl-play{transform:scale(1.056)}}
+.vsl-v{background:#000}
+.vsl-v img{pointer-events:none}
+.vsl-v img,.vsl-v .vsl-play{transition:opacity .4s ease}
+.vsl-v.is-on img,.vsl-v.is-on .vsl-play{opacity:0}
+.vsl video:fullscreen{object-fit:contain;border-radius:0}
+.vsl video:-webkit-full-screen{object-fit:contain;border-radius:0}
+@media(min-width:768px){.vsl+.logos{margin-top:64px}}
+@media(max-width:767px){
+  .vsl{--vr:20px;margin-top:28px}
+  .vsl-play{width:52px;height:52px;margin:-26px 0 0 -26px}
+  .vsl-play svg{left:16.5px;top:16.5px;width:19px;height:19px}
+}
 /* „Dirbome su“: desktop tinklelis 5x2 (Figma 974:5, 1000 px, mažesniuose ekranuose mažėja proporcingai), mobile dvi juostos slenka priešingomis kryptimis (987:5) */
 .logos{margin-top:44px;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .logos-h{font-weight:500;font-size:12px;line-height:normal;letter-spacing:.08em;color:rgba(255,255,255,.45)}
@@ -903,6 +923,9 @@ ul,ol{list-style:none}
       <div class="trust-i"><img src="/img/zenklas-gar.webp" width="160" height="156" alt="" loading="eager" decoding="async" style="--gc:rgba(74,108,173,.25)"><div class="trust-t"><b>Pinigų grąžinimo garantija</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Vienintelė Lietuvoje<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
       <div class="trust-i"><img src="/img/zenklas-pag.webp" width="160" height="156" alt="" loading="eager" decoding="async" style="--gc:rgba(164,146,227,.25)"><div class="trust-t"><b>30 dienų pagalba</b><span><svg aria-hidden="true"><use href="#i-zl"/></svg>Po mokymų<svg aria-hidden="true"><use href="#i-zr"/></svg></span></div></div>
     </div>
+    <div class="vsl">
+      <button class="vsl-b" type="button" data-vsl="/atsiliepimu-video/vsl-1080.mp4" data-vsl-m="/atsiliepimu-video/vsl-720.mp4" data-vsl-id="vsl-021-var1" aria-label="Paleisti video"><picture><source media="(max-width:767px)" srcset="/img/vsl-poster-m.webp" width="1050" height="591"><img src="/img/vsl-poster-d.webp" width="1760" height="990" alt="" loading="eager" decoding="async"></picture><span class="vsl-play" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M7.583 5.2V20.8c0 .867.975 1.408 1.734.975l12.241-7.8c.65-.433.65-1.408 0-1.842L9.317 4.225c-.759-.433-1.734.108-1.734.975Z"/></svg></span></button>
+    </div>
     <div class="logos">
       <p class="logos-h" id="logosH">DIRBOME SU</p>
       <div class="lg-grid">
@@ -1419,6 +1442,44 @@ if(more&&pill){
   if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
   sync();
 }
+})();
+</script>
+<script id="vslJs">
+(function(){
+'use strict';
+/* VSL hero (2026-12-17): bakstelėjus kadras virsta video su garsu ir natyviais valdikliais. Desktop 1080p, mobile ir lėtas ryšys 720p.
+   Tracking: pirmas paleidimas = ViewContent (pixel + CAPI, content_category vsl) + VSLPlay; VSLProgress 25/50/75/95 % (pixel, custom).
+   Vienu metu groja tik vienas video: VSL sustabdo atsiliepimus, atsiliepimas sustabdo VSL. */
+var b=document.querySelector('button.vsl-b[data-vsl]'); if(!b) return;
+function track(name,params,opts){ try{ if(typeof window.kreiTrack==='function') window.kreiTrack(name,params,opts); }catch(e){} }
+b.addEventListener('click',function(e){
+  var c=navigator.connection, small=window.matchMedia&&window.matchMedia('(max-width:767px)').matches, slow=!!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')));
+  var src=b.getAttribute((small||slow)?'data-vsl-m':'data-vsl'), id=b.getAttribute('data-vsl-id')||'vsl', img=b.querySelector('img');
+  var box=document.createElement('div'); box.className='vsl-v';
+  var v=document.createElement('video');
+  v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='auto'; v.controls=true;
+  v.setAttribute('aria-label','Krei video');
+  if(img) v.poster=img.currentSrc||img.src;
+  v.src=src; box.appendChild(v);
+  ['picture','.vsl-play'].forEach(function(q){ var n=b.querySelector(q); if(n){ n.setAttribute('aria-hidden','true'); box.appendChild(n); } });
+  b.parentNode.replaceChild(box,b);
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.classList.add('is-on'); }); });
+  if(e.detail===0){ try{ v.focus({preventScroll:true}); }catch(x){} }
+  var started=false, marks=[25,50,75,95], sent={};
+  v.addEventListener('play',function(){
+    [].slice.call(document.querySelectorAll('video')).forEach(function(o){ if(o!==v&&!o.paused) o.pause(); });
+    if(started) return; started=true;
+    track('ViewContent',{content_name:id,content_category:'vsl',content_type:'video'});
+    track('VSLPlay',{content_name:id},{custom:true,browserOnly:true});
+  });
+  v.addEventListener('timeupdate',function(){
+    var d=v.duration; if(!d||!isFinite(d)) return;
+    var p=v.currentTime/d*100;
+    for(var i=0;i<marks.length;i++){ var m=marks[i]; if(p>=m&&!sent[m]){ sent[m]=1; track('VSLProgress',{content_name:id,percent:m},{custom:true,browserOnly:true}); } }
+  });
+  var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+});
+document.addEventListener('play',function(e){ var vs=document.querySelector('.vsl-v video'); if(vs&&e.target!==vs&&!vs.paused) vs.pause(); },true);
 })();
 </script>
 <script>

@@ -124,6 +124,26 @@ ul,ol{list-style:none}
 .trust-t span{display:flex;align-items:center;gap:5px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:.2px;white-space:nowrap}
 .trust-t svg{width:6px;height:12px;flex:none}
 @media(min-width:768px) and (max-width:899px){.trust{gap:14px}.trust-t b,.trust-t span{font-size:13px;letter-spacing:0}}
+/* VSL (2026-12-17, Figma „Live V2 by Noah“ 3180:4156 desktop 880x495 r28, 3180:4161 mobile 350x197 r20): kadras 0:27 + play mygtukas, bakstelėjus groja su garsu */
+.vsl{--vr:28px;margin-top:56px;width:100%;max-width:880px}
+.vsl-b,.vsl-v{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:var(--vr);overflow:hidden;background:#201e1b;isolation:isolate}
+.vsl img,.vsl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--vr)}
+.vsl-b::after,.vsl-v::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.vsl-play{position:absolute;left:50%;top:50%;z-index:1;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:linear-gradient(180deg,#f9d2b6,#e7986f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 8px 32px rgba(217,120,87,.35);transition:transform .2s ease;pointer-events:none}
+.vsl-play svg{position:absolute;left:23px;top:23px;width:26px;height:26px;fill:#141210}
+@media(hover:hover){.vsl-b:hover .vsl-play{transform:scale(1.056)}}
+.vsl-v{background:#000}
+.vsl-v img{pointer-events:none}
+.vsl-v img,.vsl-v .vsl-play{transition:opacity .4s ease}
+.vsl-v.is-on img,.vsl-v.is-on .vsl-play{opacity:0}
+.vsl video:fullscreen{object-fit:contain;border-radius:0}
+.vsl video:-webkit-full-screen{object-fit:contain;border-radius:0}
+@media(min-width:768px){.vsl+.logos{margin-top:64px}}
+@media(max-width:767px){
+  .vsl{--vr:20px;margin-top:28px}
+  .vsl-play{width:52px;height:52px;margin:-26px 0 0 -26px}
+  .vsl-play svg{left:16.5px;top:16.5px;width:19px;height:19px}
+}
 /* „Dirbome su“: desktop tinklelis 5x2 (Figma 974:5, 1000 px, mažesniuose ekranuose mažėja proporcingai), mobile dvi juostos slenka priešingomis kryptimis (987:5) */
 .logos{margin-top:44px;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:18px}
 .logos-h{font-weight:500;font-size:12px;line-height:normal;letter-spacing:.08em;color:rgba(255,255,255,.45)}
