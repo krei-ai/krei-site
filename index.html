@@ -1433,13 +1433,17 @@ if(lf) lf.addEventListener('invalid',function(){ var g=lf.querySelector('.f-grid
 <script id="revJs">
 (function(){
 'use strict';
-/* Vaizdo atsiliepimai (pradžia ir Ačiū): bakstelėjus groja kvadratiniame lange su garsu ir natyviais valdikliais; vienu metu tik vienas.
-   Vardas, pareigos, play ir patamsinimas per .4 s išnyksta (Figma 1895:1394). */
+/* Vaizdo atsiliepimai (pradžia): bakstelėjus groja kvadratiniame lange su garsu ir natyviais valdikliais; vienu metu tik vienas.
+   Vardas, pareigos, play ir patamsinimas per .4 s išnyksta (Figma 1895:1394).
+   2026-12-20: paleidus kitą atsiliepimą, ankstesnis grįžta į kortelę (nuotrauka, vardas, play) ir jo siuntimas nutraukiamas; vėl paspaudus
+   tęsia nuo ten, kur sustojo. Kitaip pristabdyti video siuntėsi toliau (8-51 MB kiekvienas) ir krei.lt penktas iš eilės paleistas laukdavo 10+ s.
+   ViewContent / AtsiliepimasVideo kaip ir anksčiau: vieną kartą kiekvienam video per apsilankymą. */
 function trackVideo(id){
   try{ if(typeof window.kreiTrack==='function') window.kreiTrack('ViewContent',{content_name:id,content_category:'testimonial',content_type:'video'}); }catch(e){}
   try{ if(window.fbq) window.fbq('trackCustom','AtsiliepimasVideo',{content_name:id}); }catch(e){}
 }
-function pauseOthers(except){ [].slice.call(document.querySelectorAll('.rev video')).forEach(function(v){ if(v!==except&&!v.paused) v.pause(); }); }
+var tracked={}, resumeAt={};
+function stopOthers(keep){ [].slice.call(document.querySelectorAll('.rev .vid.is-playing')).forEach(function(x){ if(x!==keep&&x._back) x._back(); }); }
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
   es.forEach(function(en){ if(en.intersectionRatio<0.5){ var v=en.target.querySelector('video'); if(v&&!v.paused) v.pause(); } });
 },{threshold:[0,0.5,1]}):null;
@@ -1452,12 +1456,22 @@ document.addEventListener('click',function(e){
   v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.preload='none'; v.controls=true;
   v.setAttribute('aria-label',(b.getAttribute('aria-label')||'').replace('Paleisti ',''));
   if(img) v.poster=img.currentSrc||img.src;
+  var t0=resumeAt[src]||0;
+  if(t0>0){ var seek=function(){ v.removeEventListener('loadedmetadata',seek); if(t0<v.duration-1){ try{ v.currentTime=t0; }catch(x){} } }; v.addEventListener('loadedmetadata',seek); }
   v.src=src; box.appendChild(v);
-  ['.vid-sh','.vid-play','.vid-t'].forEach(function(q){ var n=b.querySelector(q); if(n){ n.setAttribute('aria-hidden','true'); box.appendChild(n); } });
+  var moved=[];
+  ['.vid-sh','.vid-play','.vid-t'].forEach(function(q){ var n=b.querySelector(q); if(n){ moved.push([n,n.parentNode,n.nextSibling,n.getAttribute('aria-hidden')]); n.setAttribute('aria-hidden','true'); box.appendChild(n); } });
   b.parentNode.replaceChild(box,b);
+  box._back=function(){
+    if(!box.parentNode) return;
+    resumeAt[src]=v.currentTime||0;
+    try{ v.pause(); }catch(x){}
+    v.removeAttribute('src'); try{ v.load(); }catch(x){}
+    for(var i=moved.length-1;i>=0;i--){ var r=moved[i]; r[1].insertBefore(r[0],r[2]); if(r[3]===null) r[0].removeAttribute('aria-hidden'); else r[0].setAttribute('aria-hidden',r[3]); }
+    box.parentNode.replaceChild(b,box);
+  };
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.classList.add('is-on'); }); });
-  var first=false;
-  v.addEventListener('play',function(){ pauseOthers(v); if(first) return; first=true; trackVideo(id); });
+  v.addEventListener('play',function(){ stopOthers(box); if(tracked[id]) return; tracked[id]=1; trackVideo(id); });
   var p=v.play(); if(p&&p.catch) p.catch(function(){});
 });
 /* Mobile: „Žiūrėti daugiau“ iš po trečios kortelės išskleidžia dar šešias (Figma 3239:4214); nuo 768 px visos 9 matomos iš karto */
