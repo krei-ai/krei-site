@@ -212,7 +212,7 @@ ul,ol{list-style:none}
 .car-head{padding:0 var(--pad)}
 @media(max-width:767px){.car-head{padding:0 20px}}
 
-/* ----- 02 Atsiliepimai (Figma 568:5 / 810:102): desktop 2 eilės po 3 korteles ir pusiau matomi žmonės šonuose, mobile sąrašas su „Žiūrėti daugiau“ ----- */
+/* ----- 02 Atsiliepimai (Figma „Home Page by Noah“ 3178:47718 / 3178:50068, 2026-12-20): nuo 768 px visi 9 tinkleliu 3×3, mobile 3 kortelės ir „Žiūrėti daugiau“ (dar 6) ----- */
 .rev{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:126px 0 150px}
 .rev h2{position:relative;padding-inline:20px}
 .rg{--cw:min(340px,max(276px,23.6vw));position:relative;margin-top:56px;display:flex;flex-direction:column;gap:15px}
@@ -231,22 +231,22 @@ ul,ol{list-style:none}
 .vid.is-playing>video{background:#000;object-fit:contain}
 .vid.is-playing .vid-sh,.vid.is-playing .vid-play,.vid.is-playing .vid-t{transition:opacity .4s ease}
 .vid.is-on .vid-sh,.vid.is-on .vid-play,.vid.is-on .vid-t{opacity:0}
-.rev-peek{pointer-events:none}
-.rev-peek .vid{cursor:default}
-.rev-peek.pk-l{-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88));mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88))}
-.rev-peek.pk-r{-webkit-mask-image:linear-gradient(270deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88));mask-image:linear-gradient(270deg,transparent 12%,rgba(0,0,0,.03) 47%,rgba(0,0,0,.36) 68.2%,rgba(0,0,0,.72) 92.4%,rgba(0,0,0,.88))}
 .rg-pill,.rg-sh{display:none}
-@media(min-width:768px) and (max-width:1023px){
-  .rg{--cw:min(340px,calc((100vw - 79px)/2));display:grid;grid-template-columns:repeat(2,var(--cw));justify-content:center}
+@media(min-width:768px){
+  .rg{display:grid;grid-template-columns:repeat(3,var(--cw));justify-content:center}
   .rg-a,.rg-b,.rg-b-in{display:contents}
-  .rev-peek{display:none}
+}
+@media(min-width:768px) and (max-width:1023px){
+  /* planšetė: tas pats 3×3, kortelės siauresnės, tekstas mažėja proporcingai (276 px kortelėje = desktop dydžiai) */
+  .vid-t{left:calc(var(--cw)*.0688);right:calc(var(--cw)*.0435);bottom:calc(var(--cw)*.0616)}
+  .vid-t b{font-size:calc(var(--cw)*.07246);line-height:1.3335}
+  .vid-t i{font-size:calc(var(--cw)*.05616);line-height:1.3}
 }
 @media(max-width:767px){
   .rev{padding:64px 0 0}
   .rg{--cw:min(calc(100vw - 40px),420px);margin-top:24px;gap:0;padding-bottom:16px;transition:padding-bottom .8s cubic-bezier(.4,0,.2,1)}
   .rg-a,.rg-b-in{flex-direction:column;align-items:center}
   .rg-a{position:relative;z-index:1}
-  .rev-peek{display:none}
   .vid-t{bottom:18px}
   .rg-b{display:grid;grid-template-rows:0fr;overflow:hidden;visibility:hidden;transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1),visibility 0s linear .8s}
   .rg-b-in{min-height:0;justify-content:flex-end}
@@ -402,7 +402,7 @@ ul,ol{list-style:none}
   .wc-res span{font-size:calc(15.625*var(--u))}
 }
 
-/* ----- 04 Komanda (Figma 667:5 / 810:852) ----- */
+/* ----- 04 Komanda (Figma „Home Page by Noah“ 3255:4019 / 3178:50075, 2026-12-20): nuo 600 px 2+3 (Antanas, Agnius / Lukas, Nojus, Deividas), mobile 2+2+1, Deividas per visą plotį ----- */
 .team{position:relative;overflow:hidden;overflow:clip;background:#141210;padding:76px 0 28px}
 .team-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:32px}
 .team-people{--bw:167;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;width:100%;max-width:420px}
@@ -413,9 +413,9 @@ ul,ol{list-style:none}
 .pp-g{--gp:0px;position:absolute;left:0;right:0;top:calc(var(--gy)*var(--k));height:calc(var(--gh)*var(--k));border-radius:calc(var(--rg)*var(--k))}
 .pp-b{position:absolute;left:calc(var(--bx)*var(--k));top:calc(var(--by)*var(--k));width:calc(var(--bd)*var(--k));height:calc(var(--bh)*var(--k));border-radius:calc(var(--rb)*var(--k));overflow:hidden;background:radial-gradient(80.6% 80.6% at 50% 58%,rgba(138,108,89,.6),rgba(112,88,74,.38) 35%,rgba(64,54,48,.12) 70%,rgba(64,54,48,0)),#1e1b19}
 .pp-b::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
-.pp-b img{position:absolute;left:0;top:calc((var(--py) - var(--by))*var(--k));width:100%;height:calc(var(--ph)*var(--k));max-width:none}
+.pp-b img{position:absolute;left:calc(var(--px,0)*var(--k));top:calc((var(--py) - var(--by))*var(--k));width:calc(var(--pw,var(--bd))*var(--k));height:calc(var(--ph)*var(--k));max-width:none}
 .pp-h{position:absolute;z-index:4;left:calc(var(--bx)*var(--k));top:calc(var(--py)*var(--k));width:calc(var(--bd)*var(--k));height:calc((var(--by) - var(--py) + 1.6)*var(--k));overflow:hidden;pointer-events:none}
-.pp-h img{position:absolute;left:0;top:0;width:100%;height:calc(var(--ph)*var(--k));max-width:none}
+.pp-h img{position:absolute;left:calc(var(--px,0)*var(--k));top:0;width:calc(var(--pw,var(--bd))*var(--k));height:calc(var(--ph)*var(--k));max-width:none}
 .pl b{display:block;margin-top:14px;font-weight:500;font-size:17px;line-height:22px;letter-spacing:-.22px;color:#fff;white-space:nowrap}
 .pl span{display:block;font-size:14.5px;line-height:20px;letter-spacing:-.16px;color:rgba(255,255,255,.56)}
 .team-story{--gp:5px;--gr:29px;--ir:24px;width:100%;max-width:420px}
@@ -438,16 +438,33 @@ ul,ol{list-style:none}
 .ul svg{position:absolute;left:0;top:87%;width:100%;height:.36em;max-width:none;transform:rotate(-.75deg);transform-origin:0 50%;overflow:visible;pointer-events:none}
 @media(max-width:374px){.team-gi{padding-inline:22px}.team-copy p{font-size:16px;line-height:24px}.pl b{font-size:16px}.pl span{font-size:14px}}
 @media(max-width:339px){.pl b{font-size:15px;letter-spacing:-.03em}}
+@media(max-width:599px){
+  .pl:nth-child(5){grid-column:1/-1;text-align:center}
+  .pl:nth-child(5) .pp{--bw:350;--bd:342}
+}
+@media(min-width:600px){
+  .team-in{--K:1}
+  .team-people{grid-template-columns:repeat(6,calc(67px*var(--K)));gap:calc(26px*var(--K));width:calc(532px*var(--K));max-width:none}
+  .pl{grid-column:span 2}
+  .pl:nth-child(-n+2){grid-column:span 3}
+  .pp{--bw:160;--H:266.5;--gy:28;--gh:238.5;--rg:24.2;--bx:5;--by:32.8;--bd:150;--bh:228.8;--rb:19.2;--py:5.3;--ph:284.7;--pw:244}
+  .pl:nth-child(-n+2) .pp{--bw:253;--bd:243;--px:-.5}
+  .pl:nth-child(3) .pp{--px:-46.6}
+  .pl:nth-child(4) .pp{--px:-47}
+  .pl:nth-child(5) .pp{--px:-44.4}
+  .pl span{white-space:nowrap}
+}
+@media(min-width:600px) and (max-width:899px),(min-width:1200px){
+  /* 160 px plytelės: naršyklėje Saans ~3 % platesnis nei Figmoje, „Pirmas pokalbis ir palyda“ būtų 162 px ir išlįstų už plytelės; kiek glaudžiau, kad tilptų kaip Figmoje (155 px) */
+  .pl:nth-child(n+3) span{letter-spacing:-.34px}
+}
 @media(min-width:600px) and (max-width:1199px){
-  .team-people,.team-story{max-width:560px}
+  .team-story{max-width:calc(532px*var(--K))}
   .team-gi{padding:32px 36px 34px}
 }
 @media(min-width:900px) and (max-width:1199px){
-  .team-in{gap:40px}
-  .team-people{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px}
-  .team-story{max-width:860px}
+  .team-in{gap:40px;--K:1.2}
   .team-copy p{font-size:19px;line-height:28px}
-  .pl b{font-size:18px}.pl span{font-size:15px}
 }
 @media(min-width:768px){.team{padding-top:96px}}
 @media(min-width:1024px){.team{padding-top:0}}
@@ -455,10 +472,7 @@ ul,ol{list-style:none}
   .team{padding:0 0 22px}
   .team-h--m{display:none}
   .team-in{flex-direction:row;align-items:flex-start;gap:24px}
-  .team-people{--bw:254;flex:0 0 532px;width:532px;max-width:none;gap:26px 24px}
-  .pp{--H:260.5;--gy:28;--gh:232.5;--rg:24.2;--bx:5;--by:32.9;--bd:244;--bh:222.8;--rb:19.2;--py:5.3;--ph:284.7}
-  .pl b{font-size:20px;line-height:26px;letter-spacing:-.26px}
-  .pl span{font-size:16px;line-height:22px;letter-spacing:-.18px}
+  .team-people{flex:0 0 532px}
   .team-story{--gp:7px;--gr:35px;--ir:28px;flex:1 1 0;min-width:0;max-width:644px;margin-top:28px}
   .team-gi{--lx1:30px;--lw1:320px;--lx2:calc(100% - 30px);--lw2:380px;min-height:629px;padding:46.5px 40px 44px 50px;background:radial-gradient(520px 360px at 62% calc(100% + 29px),rgba(217,119,87,.26),rgba(217,119,87,.2505) 11%,rgba(217,119,87,.2234) 22%,rgba(217,119,87,.1826) 33%,rgba(217,119,87,.1344) 44%,rgba(217,119,87,.0859) 56%,rgba(217,119,87,.0446) 67%,rgba(217,119,87,.016) 78%,rgba(217,119,87,.0024) 89%,rgba(217,119,87,0)),radial-gradient(420px 260px at 101px -20px,rgba(255,214,190,.09),rgba(255,214,190,.0867) 11%,rgba(255,214,190,.0773) 22%,rgba(255,214,190,.0632) 33%,rgba(255,214,190,.0465) 44%,rgba(255,214,190,.0297) 56%,rgba(255,214,190,.0154) 67%,rgba(255,214,190,.0055) 78%,rgba(255,214,190,.0008) 89%,rgba(255,214,190,0)),linear-gradient(180deg,#24201c,#1d1a17 55%,#1b1714)}
   .team-grid{background-size:63px 63px;-webkit-mask-image:radial-gradient(380px 310px at 100% 0,#000,transparent);mask-image:radial-gradient(380px 310px at 100% 0,#000,transparent)}
@@ -603,8 +617,9 @@ ul,ol{list-style:none}
 }
 
 /* švytėjimai ir žvaigždės (sugeneruota iš Figmos elipsių, profilis (1-r²)³) */
-.rev{--cw:min(340px,max(276px,23.6vw))}
-.gw-rev{background:radial-gradient(260px 150px at calc(50% - var(--cw) - 15px) calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at 50% calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at calc(50% + var(--cw) + 15px) calc(50% + 41.5px),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% - var(--cw) - 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at 50% 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% + var(--cw) + 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% - var(--cw) - 15px) calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at 50% calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% + var(--cw) + 15px) calc(100% - 177px),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(650px 310px at 50% calc(50% + 41.5px),rgba(232,165,128,.1),rgba(232,165,128,.0963) 11%,rgba(232,165,128,.0859) 22%,rgba(232,165,128,.0702) 33%,rgba(232,165,128,.0517) 44%,rgba(232,165,128,.033) 56%,rgba(232,165,128,.0171) 67%,rgba(232,165,128,.0062) 78%,rgba(232,165,128,.0009) 89%,rgba(232,165,128,0)),radial-gradient(650px 165px at 50% calc(100% - 183px),rgba(232,165,128,.18),rgba(232,165,128,.1734) 11%,rgba(232,165,128,.1546) 22%,rgba(232,165,128,.1264) 33%,rgba(232,165,128,.093) 44%,rgba(232,165,128,.0595) 56%,rgba(232,165,128,.0309) 67%,rgba(232,165,128,.0111) 78%,rgba(232,165,128,.0017) 89%,rgba(232,165,128,0)),radial-gradient(650px 145px at 50% 268px,rgba(232,165,128,.14),rgba(232,165,128,.1349) 11%,rgba(232,165,128,.1203) 22%,rgba(232,165,128,.0983) 33%,rgba(232,165,128,.0723) 44%,rgba(232,165,128,.0463) 56%,rgba(232,165,128,.024) 67%,rgba(232,165,128,.0086) 78%,rgba(232,165,128,.0013) 89%,rgba(232,165,128,0))}
+.rev{--cw:min(340px,max(276px,23.6vw));--rh:clamp(34px,3.47223vw,50px)}
+@media(min-width:768px) and (max-width:1023px){.rev,.rev .rg{--cw:min(276px,calc((100vw - 80px)/3))}}
+.gw-rev{background:radial-gradient(260px 150px at calc(50% - var(--cw) - 15px) calc(215px + .52*var(--rh) + var(--cw)),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at 50% calc(215px + .52*var(--rh) + var(--cw)),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(260px 150px at calc(50% + var(--cw) + 15px) calc(215px + .52*var(--rh) + var(--cw)),rgba(232,165,128,.42),rgba(232,165,128,.4046) 11%,rgba(232,165,128,.3608) 22%,rgba(232,165,128,.295) 33%,rgba(232,165,128,.217) 44%,rgba(232,165,128,.1388) 56%,rgba(232,165,128,.072) 67%,rgba(232,165,128,.0259) 78%,rgba(232,165,128,.0039) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% - var(--cw) - 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at 50% 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(210px 100px at calc(50% + var(--cw) + 15px) 262px,rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% - var(--cw) - 15px) calc(170px + 1.04*var(--rh) + 2*var(--cw)),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at 50% calc(170px + 1.04*var(--rh) + 2*var(--cw)),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(220px 115px at calc(50% + var(--cw) + 15px) calc(170px + 1.04*var(--rh) + 2*var(--cw)),rgba(232,165,128,.2),rgba(232,165,128,.1927) 11%,rgba(232,165,128,.1718) 22%,rgba(232,165,128,.1405) 33%,rgba(232,165,128,.1034) 44%,rgba(232,165,128,.0661) 56%,rgba(232,165,128,.0343) 67%,rgba(232,165,128,.0123) 78%,rgba(232,165,128,.0018) 89%,rgba(232,165,128,0)),radial-gradient(650px 310px at 50% calc(215px + .52*var(--rh) + var(--cw)),rgba(232,165,128,.1),rgba(232,165,128,.0963) 11%,rgba(232,165,128,.0859) 22%,rgba(232,165,128,.0702) 33%,rgba(232,165,128,.0517) 44%,rgba(232,165,128,.033) 56%,rgba(232,165,128,.0171) 67%,rgba(232,165,128,.0062) 78%,rgba(232,165,128,.0009) 89%,rgba(232,165,128,0)),radial-gradient(650px 165px at 50% calc(164px + 1.04*var(--rh) + 2*var(--cw)),rgba(232,165,128,.18),rgba(232,165,128,.1734) 11%,rgba(232,165,128,.1546) 22%,rgba(232,165,128,.1264) 33%,rgba(232,165,128,.093) 44%,rgba(232,165,128,.0595) 56%,rgba(232,165,128,.0309) 67%,rgba(232,165,128,.0111) 78%,rgba(232,165,128,.0017) 89%,rgba(232,165,128,0)),radial-gradient(650px 145px at 50% 268px,rgba(232,165,128,.14),rgba(232,165,128,.1349) 11%,rgba(232,165,128,.1203) 22%,rgba(232,165,128,.0983) 33%,rgba(232,165,128,.0723) 44%,rgba(232,165,128,.0463) 56%,rgba(232,165,128,.024) 67%,rgba(232,165,128,.0086) 78%,rgba(232,165,128,.0013) 89%,rgba(232,165,128,0))}
 .gw-m.gw-rev{background:radial-gradient(222px 183px at calc(50% - 68px) 196px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% + 87.5px) 418px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 68px) 574px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 90px) 761px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% - 78px) 937px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0)),radial-gradient(222px 183px at calc(50% + 99px) 1062px,rgba(232,169,134,.235),rgba(232,169,134,.2223) 11%,rgba(232,169,134,.1882) 22%,rgba(232,169,134,.1423) 33%,rgba(232,169,134,.0959) 44%,rgba(232,169,134,.0569) 56%,rgba(232,169,134,.029) 67%,rgba(232,169,134,.012) 78%,rgba(232,169,134,.0034) 89%,rgba(232,169,134,0))}
 .gw-team{background:radial-gradient(442px 346.5px at calc(50% + 278px) 346.5px,rgba(217,119,87,.24),rgba(217,119,87,.24) 11%,rgba(217,119,87,.2398) 22%,rgba(217,119,87,.2383) 33%,rgba(217,119,87,.2318) 44%,rgba(217,119,87,.2127) 56%,rgba(217,119,87,.1706) 67%,rgba(217,119,87,.1008) 78%,rgba(217,119,87,.026) 89%,rgba(217,119,87,0)),radial-gradient(720px 346.5px at 50% 346.5px,rgba(112,82,64,.15),rgba(112,82,64,.1445) 11%,rgba(112,82,64,.1289) 22%,rgba(112,82,64,.1053) 33%,rgba(112,82,64,.0775) 44%,rgba(112,82,64,.0496) 56%,rgba(112,82,64,.0257) 67%,rgba(112,82,64,.0092) 78%,rgba(112,82,64,.0014) 89%,rgba(112,82,64,0))}
 .gw-m.gw-team{background:radial-gradient(260px 310px at 50% 417px,rgba(217,119,87,.16),rgba(217,119,87,.1541) 11%,rgba(217,119,87,.1374) 22%,rgba(217,119,87,.1124) 33%,rgba(217,119,87,.0827) 44%,rgba(217,119,87,.0529) 56%,rgba(217,119,87,.0274) 67%,rgba(217,119,87,.0099) 78%,rgba(217,119,87,.0015) 89%,rgba(217,119,87,0)),radial-gradient(280px 317px at 50% 945px,rgba(217,119,87,.24),rgba(217,119,87,.2312) 11%,rgba(217,119,87,.2062) 22%,rgba(217,119,87,.1686) 33%,rgba(217,119,87,.124) 44%,rgba(217,119,87,.0793) 56%,rgba(217,119,87,.0412) 67%,rgba(217,119,87,.0148) 78%,rgba(217,119,87,.0022) 89%,rgba(217,119,87,0))}
@@ -616,6 +631,7 @@ ul,ol{list-style:none}
 .st-rev-m{box-shadow:47px 132px rgba(255,232,218,.3),372px 389px rgba(255,232,218,.4),29px 506px rgba(255,232,218,.3),13px 541px rgba(255,232,218,.4),14px 923px rgba(255,232,218,.4),379px 1036px rgba(255,232,218,.4),12px 726px rgba(255,232,218,.4),152px 503px rgba(255,232,218,.3),328px 509px rgba(255,232,218,.3),12px 193px rgba(255,232,218,.4),318px 142px rgba(255,232,218,.3),196px 135px rgba(255,232,218,.4),17px 747px rgba(255,232,218,.3),116px 142px rgba(255,232,218,.4),377px 463px rgba(255,232,218,.4)}
 .st-team{box-shadow:871px 647px rgba(255,232,218,.6),983px 623px rgba(255,232,218,.4),1203px 601px rgba(255,232,218,.6),1273px 505px rgba(255,232,218,.5),717px 575px rgba(255,232,218,.4)}.st-team::after{box-shadow:753px 631px rgba(255,232,218,.5),1104px 641px rgba(255,232,218,.4),1267px 639px rgba(255,232,218,.35)}
 .st-team-m{box-shadow:153px 1220px rgba(255,232,218,.6),239px 1214px rgba(255,232,218,.45),351px 1159px rgba(255,232,218,.5),33px 1119px rgba(255,232,218,.4)}.st-team-m::after{box-shadow:65px 1217px rgba(255,232,218,.5),315px 1218px rgba(255,232,218,.4)}
+@media(max-width:599px){.gw-m.gw-team{background:radial-gradient(260px 439px at 50% 546px,rgba(217,119,87,.16),rgba(217,119,87,.1541) 11%,rgba(217,119,87,.1374) 22%,rgba(217,119,87,.1124) 33%,rgba(217,119,87,.0827) 44%,rgba(217,119,87,.0529) 56%,rgba(217,119,87,.0274) 67%,rgba(217,119,87,.0099) 78%,rgba(217,119,87,.0015) 89%,rgba(217,119,87,0)),radial-gradient(280px 317px at 50% 1203px,rgba(217,119,87,.24),rgba(217,119,87,.2312) 11%,rgba(217,119,87,.2062) 22%,rgba(217,119,87,.1686) 33%,rgba(217,119,87,.124) 44%,rgba(217,119,87,.0793) 56%,rgba(217,119,87,.0412) 67%,rgba(217,119,87,.0148) 78%,rgba(217,119,87,.0022) 89%,rgba(217,119,87,0))}.st-team-m{box-shadow:153px 1478px rgba(255,232,218,.6),239px 1472px rgba(255,232,218,.45),351px 1417px rgba(255,232,218,.5),33px 1377px rgba(255,232,218,.4)}.st-team-m::after{box-shadow:65px 1475px rgba(255,232,218,.5),315px 1476px rgba(255,232,218,.4)}}
 .st-duk{box-shadow:60px 150px rgba(255,226,208,.5),34px 420px rgba(255,226,208,.4),70px 560px rgba(255,226,208,.35),1352px 260px rgba(255,226,208,.5),1370px 640px rgba(255,226,208,.5),1402px 760px rgba(255,226,208,.4),1020px 300px rgba(255,226,208,.35),1180px 420px rgba(255,226,208,.3),900px 860px rgba(255,226,208,.4),1240px 905px rgba(255,226,208,.45),300px 900px rgba(255,226,208,.25)}.st-duk::after{box-shadow:88px 318px rgba(255,226,208,.5),1384px 420px rgba(255,226,208,.45),1346px 840px rgba(255,226,208,.45),1084px 610px rgba(255,226,208,.35)}
 .st-duk-m{box-shadow:10px 200px rgba(255,226,208,.5),380px 420px rgba(255,226,208,.5),382px 690px rgba(255,226,208,.4),300px 760px rgba(255,226,208,.35),60px 130px rgba(255,226,208,.35)}.st-duk-m::after{box-shadow:8px 330px rgba(255,226,208,.4),378px 560px rgba(255,226,208,.45)}
 
@@ -1087,14 +1103,48 @@ ul,ol{list-style:none}
   <h2 id="revH2">Ką įmonės pasiekia<br class="m-only"> su mūsų mokymais?</h2>
   <div class="rg" id="revG">
     <div class="rg-a">
-      <div class="rev-card gl rev-peek pk-l" aria-hidden="true">
-        <div class="vid"><img src="/img/ats-romas.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span></div>
-      </div>
       <article class="rev-card gl">
         <button class="vid" type="button" data-video="/atsiliepimu-video/zygimantas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Žygimantas Stirbys">
           <img src="/img/ats-zygimantas.webp" width="680" height="680" alt="Žygimantas Stirbys, Interjero baldai savininkas" loading="lazy" decoding="async">
           <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
           <span class="vid-t"><b>Žygimantas Stirbys</b><i>Interjero baldai savininkas.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/linas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Linas Mockus">
+          <img src="/img/ats-linas.webp" width="680" height="680" alt="Linas Mockus, Forgedot vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Linas Mockus</b><i>Forgedot vadovas.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/tadas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Tadas Meiliūnas">
+          <img src="/img/ats-tadas.webp" width="680" height="680" alt="Tadas Meiliūnas, Meiliūnas įkūrėjas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Tadas Meiliūnas</b><i>Meiliūnas įkūrėjas.</i></span>
+        </button>
+      </article>
+    </div>
+    <div class="rg-b" id="revB"><div class="rg-b-in">
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/deividas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Deividas Mikužis">
+          <img src="/img/ats-deividas.webp" width="680" height="680" alt="Deividas Mikužis, Eldeko vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Deividas Mikužis</b><i>Eldeko vadovas.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/eimantas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Eimantas Končius">
+          <img src="/img/ats-eimantas.webp" width="680" height="680" alt="Eimantas Končius, statybos direktorius" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Eimantas Končius</b><i>Statybos direktorius.</i></span>
+        </button>
+      </article>
+      <article class="rev-card gl">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/paulius.mp4" aria-label="Paleisti vaizdo atsiliepimą: Paulius Medelinskas">
+          <img src="/img/ats-paulius.webp" width="680" height="680" alt="Paulius Medelinskas, pardavimų vadovas" loading="lazy" decoding="async">
+          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
+          <span class="vid-t"><b>Paulius Medelinskas</b><i>Pardavimų vadovas.</i></span>
         </button>
       </article>
       <article class="rev-card gl">
@@ -1105,49 +1155,24 @@ ul,ol{list-style:none}
         </button>
       </article>
       <article class="rev-card gl">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/tadas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Tadas Meiliūnas">
-          <img src="/img/ats-tadas.webp" width="680" height="680" alt="Tadas Meiliūnas, Meiliūnas įkūrėjas" loading="lazy" decoding="async">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/marius.mp4" aria-label="Paleisti vaizdo atsiliepimą: Marius Kanevičius">
+          <img src="/img/ats-marius.webp" width="680" height="680" alt="Marius Kanevičius, Eldeko verslo plėtros vadovas" loading="lazy" decoding="async">
           <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-          <span class="vid-t"><b>Tadas Meiliūnas</b><i>Meiliūnas įkūrėjas.</i></span>
-        </button>
-      </article>
-      <div class="rev-card gl rev-peek pk-r" aria-hidden="true">
-        <div class="vid"><img src="/img/ats-marius.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span><span class="vid-t"><b>Marius Kanevičius</b><i>Eldeko verslo plėtros v…</i></span></div>
-      </div>
-    </div>
-    <div class="rg-b" id="revB"><div class="rg-b-in">
-      <div class="rev-card gl rev-peek pk-l" aria-hidden="true">
-        <div class="vid"><img src="/img/ats-linas-f.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span></div>
-      </div>
-      <article class="rev-card gl">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/linas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Linas Mockus">
-          <img src="/img/ats-linas.webp" width="680" height="680" alt="Linas Mockus, Forgedot vadovas" loading="lazy" decoding="async">
-          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-          <span class="vid-t"><b>Linas Mockus</b><i>Forgedot vadovas.</i></span>
+          <span class="vid-t"><b>Marius Kanevičius</b><i>Eldeko verslo plėtros vadovas.</i></span>
         </button>
       </article>
       <article class="rev-card gl">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/deividas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Deividas Mikužis">
-          <img src="/img/ats-deividas.webp" width="680" height="680" alt="Deividas Mikužis, Eldeko vadovas" loading="lazy" decoding="async">
+        <button class="vid" type="button" data-video="/atsiliepimu-video/romas.mp4" aria-label="Paleisti vaizdo atsiliepimą: Romas Gliožys">
+          <img src="/img/ats-romas.webp" width="680" height="680" alt="Romas Gliožys, Forgedot technologas" loading="lazy" decoding="async">
           <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-          <span class="vid-t"><b>Deividas Mikužis</b><i>Eldeko vadovas.</i></span>
+          <span class="vid-t"><b>Romas Gliožys</b><i>Forgedot technologas.</i></span>
         </button>
       </article>
-      <article class="rev-card gl">
-        <button class="vid" type="button" data-video="/atsiliepimu-video/paulius.mp4" aria-label="Paleisti vaizdo atsiliepimą: Paulius Medelinskas">
-          <img src="/img/ats-paulius.webp" width="680" height="680" alt="Paulius Medelinskas, pardavimų vadovas" loading="lazy" decoding="async">
-          <span class="vid-sh" aria-hidden="true"></span><span class="vid-play" aria-hidden="true"><svg viewBox="-1 -1 16 19"><path d="M0 0L14 8.5L0 17Z"/></svg></span>
-          <span class="vid-t"><b>Paulius Medelinskas</b><i>Pardavimų vadovas.</i></span>
-        </button>
-      </article>
-      <div class="rev-card gl rev-peek pk-r" aria-hidden="true">
-        <div class="vid"><img src="/img/ats-eimantas.webp" width="680" height="680" alt="" loading="lazy" decoding="async"><span class="vid-sh"></span><span class="vid-t"><b>Eimantas Končius</b><i>Statybos direktorius.</i></span></div>
-      </div>
     </div></div>
     <div class="rg-sh" aria-hidden="true"></div>
     <button class="rg-pill" type="button" aria-expanded="false" aria-controls="revB">
       <svg viewBox="0 0 320 164" aria-hidden="true"><defs><linearGradient id="pl-f" x1="0" y1="18" x2="0" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#4C433C"/><stop offset=".42" stop-color="#37312C"/><stop offset="1" stop-color="#2A2623"/></linearGradient><linearGradient id="pl-s" x1="0" y1="18" x2="0" y2="127" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient></defs><path d="M24 61.5C24 50.4543 32.9543 41.5 44 41.5H99.3006C104.454 41.5 109.031 38.2101 110.674 33.3261C112.789 27.0394 117.57 22.0061 123.74 19.571C129.91 17.136 136.84 17.5474 142.678 20.6952C144.752 21.8132 147.248 21.8132 149.322 20.6952C155.987 17.1016 164.013 17.1016 170.678 20.6952C172.752 21.8132 175.248 21.8132 177.322 20.6952C183.16 17.5474 190.09 17.136 196.26 19.571C202.43 22.0061 207.211 27.0394 209.326 33.3261C210.969 38.2101 215.546 41.5 220.699 41.5H276C287.046 41.5 296 50.4543 296 61.5V107.5C296 118.546 287.046 127.5 276 127.5H44C32.9543 127.5 24 118.546 24 107.5V61.5Z" fill="url(#pl-f)" stroke="url(#pl-s)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))"/></svg>
-      <img class="rg-f" src="/img/pil-linas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-deividas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-paulius.webp" width="108" height="108" alt="" loading="lazy" decoding="async">
+      <img class="rg-f" src="/img/pil-deividas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-eimantas.webp" width="108" height="108" alt="" loading="lazy" decoding="async"><img class="rg-f" src="/img/pil-paulius.webp" width="108" height="108" alt="" loading="lazy" decoding="async">
       <span class="rg-p1">100+ darbuotojų praėjo mokymus</span><span class="rg-p0" aria-hidden="true"></span><span class="rg-p2">Žiūrėti daugiau<i aria-hidden="true"></i></span>
     </button>
   </div><!--/rg-->
@@ -1163,6 +1188,7 @@ ul,ol{list-style:none}
         <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-agnius.webp" width="600" height="700" alt="Agnius Narkevičius" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-agnius.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Agnius Narkevičius</b><span>AI&nbsp;diegimai ir&nbsp;mokymai</span></li>
         <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-lukas.webp" width="600" height="700" alt="Lukas Cimalonskas" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-lukas.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Lukas Cimalonskas</b><span>Pirmas pokalbis ir&nbsp;palyda</span></li>
         <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><img src="/img/komanda-nojus.webp" width="600" height="700" alt="Nojus Bakanas" loading="lazy" decoding="async"></div><div class="pp-h" aria-hidden="true"><img src="/img/komanda-nojus.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></div></div><b>Nojus Bakanas</b><span>Bendraįkūrėjas</span></li>
+        <li class="pl"><div class="pp"><div class="pp-g gl"></div><div class="pp-b"><picture><source media="(max-width:599px)" srcset="/img/komanda-deividas-platus.webp" width="1200" height="651"><img src="/img/komanda-deividas.webp" width="600" height="700" alt="Deividas Koncius" loading="lazy" decoding="async"></picture></div><div class="pp-h" aria-hidden="true"><picture><source media="(max-width:599px)" srcset="/img/komanda-deividas-platus.webp" width="1200" height="651"><img src="/img/komanda-deividas.webp" width="600" height="700" alt="" loading="lazy" decoding="async"></picture></div></div><b>Deividas Koncius</b><span>Mokymai ir&nbsp;diegimas</span></li>
       </ul>
       <div class="team-story gl"><div class="team-gi gi">
         <div class="team-grid" aria-hidden="true"></div>
@@ -1434,7 +1460,7 @@ document.addEventListener('click',function(e){
   v.addEventListener('play',function(){ pauseOthers(v); if(first) return; first=true; trackVideo(id); });
   var p=v.play(); if(p&&p.catch) p.catch(function(){});
 });
-/* Mobile: „Žiūrėti daugiau“ iš po trečios kortelės išskleidžia dar tris (Figma 1898:1511) */
+/* Mobile: „Žiūrėti daugiau“ iš po trečios kortelės išskleidžia dar šešias (Figma 3239:4214); nuo 768 px visos 9 matomos iš karto */
 var rg=document.getElementById('revG'), more=rg&&rg.querySelector('.rg-b-in'), pill=rg&&rg.querySelector('.rg-pill');
 if(more&&pill){
   var mq=window.matchMedia('(max-width:767px)');
